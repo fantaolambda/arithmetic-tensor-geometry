@@ -18,7 +18,7 @@ This repository contains the complete, reproducible research artifacts, **Lean 4
   - *Note on large binary files:* Raw ICCAD04 Bookshelf benchmarks (`ibm01`–`ibm18`, standard public ICCAD04 suite) and 170 MB `.npz` placement coordinate snapshots are excluded from Git tracking to stay within GitHub size limits; all summary CSVs (`full.csv`, `gpu_edges.csv`, `bootstrap.json`, `legality.json`, `manifest.json`) and complete reproduction scripts are included.
 
 ### 2. `ATG-CS` — Arithmetic Tensor Geometry for Quantized & Modular Tensor Computation: Sharp Lower Bounds, Multipartite Obstructions, and Lean 4 Core Verification
-- **Manuscripts:** [`papers/ATG-CS_IEEE_TIT.pdf`](papers/ATG-CS_IEEE_TIT.pdf) (single-column IEEE TIT edition) · [`papers/ATG-CS_ZH.pdf`](papers/ATG-CS_ZH.pdf) (Chinese edition)
+- **Manuscripts:** [`papers/ATG-CS_IEEE_TIT.pdf`](papers/ATG-CS_IEEE_TIT.pdf) (submitted to IEEE TIT, Dec. 25, 2026) · [`papers/ATG-CS_ZH.pdf`](papers/ATG-CS_ZH.pdf) (Chinese edition)
 - **Code & Formal Proofs:** [`ATG-CS/`](ATG-CS/)
 - **Key Highlights:**
   - **General-Modulus Rank Bounds & Exact Wrap-Around Construction:** Extends minor-divisibility rank bounds to arbitrary real matrices, integer denominators $D$, and composite/binary moduli $M \ge 2$ without coprimality; explicit wrap-around construction attains the exact integer lower bound $\lceil r / \lceil r/R \rceil \rceil$ (verified across **63/63 exact integer gadgets**, including the $(6,4,256)$ budget-vs-realized-rank witness).
