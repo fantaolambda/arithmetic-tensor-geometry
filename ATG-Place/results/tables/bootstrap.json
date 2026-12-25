@@ -1,0 +1,710 @@
+{
+  "atg4": {
+    "gp_runtime_sec": {
+      "geomean_delta_pct": 2.752,
+      "ci95_pct": [
+        0.68,
+        4.66
+      ]
+    },
+    "LG_HPWL": {
+      "geomean_delta_pct": 0.378,
+      "ci95_pct": [
+        -1.18,
+        2.06
+      ]
+    },
+    "LG_OctATG": {
+      "geomean_delta_pct": -2.746,
+      "ci95_pct": [
+        -4.31,
+        -1.01
+      ]
+    },
+    "LG_ATG16": {
+      "geomean_delta_pct": -2.882,
+      "ci95_pct": [
+        -4.44,
+        -1.16
+      ]
+    },
+    "LG_Steiner_Est": {
+      "geomean_delta_pct": -0.426,
+      "ci95_pct": [
+        -1.88,
+        1.13
+      ]
+    },
+    "LG_OctMST": {
+      "geomean_delta_pct": -2.745,
+      "ci95_pct": [
+        -4.27,
+        -1.08
+      ]
+    },
+    "LG_EMST": {
+      "geomean_delta_pct": -2.841,
+      "ci95_pct": [
+        -4.35,
+        -1.18
+      ]
+    },
+    "RUDY_top1pct": {
+      "geomean_delta_pct": -1.056,
+      "ci95_pct": [
+        -3.91,
+        2.02
+      ]
+    },
+    "ManhA_0.9": {
+      "geomean_delta_pct": -2.955,
+      "ci95_pct": [
+        -7.83,
+        2.62
+      ]
+    },
+    "ManhA_1.0": {
+      "geomean_delta_pct": -3.169,
+      "ci95_pct": [
+        -8.9,
+        3.21
+      ]
+    },
+    "ManhA_1.1": {
+      "geomean_delta_pct": -3.966,
+      "ci95_pct": [
+        -10.93,
+        3.67
+      ]
+    },
+    "ManhA_Q": {
+      "geomean_delta_pct": 3.003,
+      "ci95_pct": [
+        0.81,
+        5.34
+      ]
+    },
+    "ManhA_edges": {
+      "geomean_delta_pct": -0.338,
+      "ci95_pct": [
+        -1.81,
+        1.24
+      ]
+    },
+    "OctA_0.9": {
+      "geomean_delta_pct": -13.4,
+      "ci95_pct": [
+        -18.31,
+        -8.07
+      ]
+    },
+    "OctA_1.0": {
+      "geomean_delta_pct": -12.839,
+      "ci95_pct": [
+        -18.49,
+        -6.46
+      ]
+    },
+    "OctA_1.1": {
+      "geomean_delta_pct": -10.902,
+      "ci95_pct": [
+        -17.38,
+        -3.05
+      ]
+    },
+    "OctA_Q": {
+      "geomean_delta_pct": -2.771,
+      "ci95_pct": [
+        -4.79,
+        -0.36
+      ]
+    },
+    "OctA_edges": {
+      "geomean_delta_pct": -4.488,
+      "ci95_pct": [
+        -6.05,
+        -2.72
+      ]
+    },
+    "OctB_0.9": {
+      "geomean_delta_pct": -27.237,
+      "ci95_pct": [
+        -31.19,
+        -22.23
+      ]
+    },
+    "OctB_1.0": {
+      "geomean_delta_pct": -31.209,
+      "ci95_pct": [
+        -35.61,
+        -25.69
+      ]
+    },
+    "OctB_1.1": {
+      "geomean_delta_pct": -35.389,
+      "ci95_pct": [
+        -40.19,
+        -29.39
+      ]
+    },
+    "OctB07_0.9": {
+      "geomean_delta_pct": -26.297,
+      "ci95_pct": [
+        -31.01,
+        -20.56
+      ]
+    },
+    "OctB07_1.0": {
+      "geomean_delta_pct": -30.996,
+      "ci95_pct": [
+        -36.22,
+        -24.57
+      ]
+    },
+    "OctB07_1.1": {
+      "geomean_delta_pct": -35.888,
+      "ci95_pct": [
+        -42.07,
+        -28.54
+      ]
+    },
+    "OctC_1.0": {
+      "geomean_delta_pct": -37.327,
+      "ci95_pct": [
+        -42.57,
+        -30.81
+      ]
+    }
+  },
+  "atg8": {
+    "gp_runtime_sec": {
+      "geomean_delta_pct": 2.964,
+      "ci95_pct": [
+        0.48,
+        5.46
+      ]
+    },
+    "LG_HPWL": {
+      "geomean_delta_pct": 1.147,
+      "ci95_pct": [
+        -0.48,
+        2.83
+      ]
+    },
+    "LG_OctATG": {
+      "geomean_delta_pct": -1.948,
+      "ci95_pct": [
+        -3.52,
+        -0.28
+      ]
+    },
+    "LG_ATG16": {
+      "geomean_delta_pct": -2.389,
+      "ci95_pct": [
+        -3.94,
+        -0.72
+      ]
+    },
+    "LG_Steiner_Est": {
+      "geomean_delta_pct": 0.236,
+      "ci95_pct": [
+        -1.32,
+        1.82
+      ]
+    },
+    "LG_OctMST": {
+      "geomean_delta_pct": -2.037,
+      "ci95_pct": [
+        -3.6,
+        -0.41
+      ]
+    },
+    "LG_EMST": {
+      "geomean_delta_pct": -2.341,
+      "ci95_pct": [
+        -3.89,
+        -0.71
+      ]
+    },
+    "RUDY_top1pct": {
+      "geomean_delta_pct": 0.489,
+      "ci95_pct": [
+        -2.07,
+        3.21
+      ]
+    },
+    "ManhA_0.9": {
+      "geomean_delta_pct": 1.565,
+      "ci95_pct": [
+        -3.52,
+        6.95
+      ]
+    },
+    "ManhA_1.0": {
+      "geomean_delta_pct": 2.272,
+      "ci95_pct": [
+        -3.46,
+        8.56
+      ]
+    },
+    "ManhA_1.1": {
+      "geomean_delta_pct": 2.51,
+      "ci95_pct": [
+        -3.79,
+        9.66
+      ]
+    },
+    "ManhA_Q": {
+      "geomean_delta_pct": 3.423,
+      "ci95_pct": [
+        1.32,
+        5.75
+      ]
+    },
+    "ManhA_edges": {
+      "geomean_delta_pct": 0.336,
+      "ci95_pct": [
+        -1.25,
+        1.96
+      ]
+    },
+    "OctA_0.9": {
+      "geomean_delta_pct": -10.892,
+      "ci95_pct": [
+        -14.93,
+        -6.37
+      ]
+    },
+    "OctA_1.0": {
+      "geomean_delta_pct": -9.724,
+      "ci95_pct": [
+        -14.67,
+        -4.26
+      ]
+    },
+    "OctA_1.1": {
+      "geomean_delta_pct": -7.1,
+      "ci95_pct": [
+        -13.17,
+        -0.11
+      ]
+    },
+    "OctA_Q": {
+      "geomean_delta_pct": -1.895,
+      "ci95_pct": [
+        -3.78,
+        0.47
+      ]
+    },
+    "OctA_edges": {
+      "geomean_delta_pct": -3.823,
+      "ci95_pct": [
+        -5.37,
+        -2.19
+      ]
+    },
+    "OctB_0.9": {
+      "geomean_delta_pct": -25.901,
+      "ci95_pct": [
+        -29.84,
+        -20.75
+      ]
+    },
+    "OctB_1.0": {
+      "geomean_delta_pct": -29.776,
+      "ci95_pct": [
+        -34.05,
+        -24.19
+      ]
+    },
+    "OctB_1.1": {
+      "geomean_delta_pct": -33.679,
+      "ci95_pct": [
+        -38.29,
+        -27.7
+      ]
+    },
+    "OctB07_0.9": {
+      "geomean_delta_pct": -24.599,
+      "ci95_pct": [
+        -29.11,
+        -18.88
+      ]
+    },
+    "OctB07_1.0": {
+      "geomean_delta_pct": -28.928,
+      "ci95_pct": [
+        -33.89,
+        -22.58
+      ]
+    },
+    "OctB07_1.1": {
+      "geomean_delta_pct": -33.536,
+      "ci95_pct": [
+        -39.04,
+        -26.52
+      ]
+    },
+    "OctC_1.0": {
+      "geomean_delta_pct": -35.603,
+      "ci95_pct": [
+        -40.52,
+        -29.12
+      ]
+    }
+  },
+  "atg_hybrid": {
+    "gp_runtime_sec": {
+      "geomean_delta_pct": 5.527,
+      "ci95_pct": [
+        3.32,
+        7.73
+      ]
+    },
+    "LG_HPWL": {
+      "geomean_delta_pct": 0.346,
+      "ci95_pct": [
+        -1.1,
+        1.78
+      ]
+    },
+    "LG_OctATG": {
+      "geomean_delta_pct": -0.116,
+      "ci95_pct": [
+        -1.67,
+        1.33
+      ]
+    },
+    "LG_ATG16": {
+      "geomean_delta_pct": -0.199,
+      "ci95_pct": [
+        -1.75,
+        1.24
+      ]
+    },
+    "LG_Steiner_Est": {
+      "geomean_delta_pct": 0.275,
+      "ci95_pct": [
+        -1.15,
+        1.67
+      ]
+    },
+    "LG_OctMST": {
+      "geomean_delta_pct": -0.114,
+      "ci95_pct": [
+        -1.62,
+        1.28
+      ]
+    },
+    "LG_EMST": {
+      "geomean_delta_pct": -0.179,
+      "ci95_pct": [
+        -1.69,
+        1.21
+      ]
+    },
+    "RUDY_top1pct": {
+      "geomean_delta_pct": -0.601,
+      "ci95_pct": [
+        -2.52,
+        1.38
+      ]
+    },
+    "ManhA_0.9": {
+      "geomean_delta_pct": 0.941,
+      "ci95_pct": [
+        -3.68,
+        6.11
+      ]
+    },
+    "ManhA_1.0": {
+      "geomean_delta_pct": 1.366,
+      "ci95_pct": [
+        -4.21,
+        7.53
+      ]
+    },
+    "ManhA_1.1": {
+      "geomean_delta_pct": 1.583,
+      "ci95_pct": [
+        -4.51,
+        8.51
+      ]
+    },
+    "ManhA_Q": {
+      "geomean_delta_pct": 0.593,
+      "ci95_pct": [
+        -1.14,
+        2.89
+      ]
+    },
+    "ManhA_edges": {
+      "geomean_delta_pct": 0.307,
+      "ci95_pct": [
+        -1.14,
+        1.72
+      ]
+    },
+    "OctA_0.9": {
+      "geomean_delta_pct": 0.993,
+      "ci95_pct": [
+        -3.61,
+        5.74
+      ]
+    },
+    "OctA_1.0": {
+      "geomean_delta_pct": 1.742,
+      "ci95_pct": [
+        -3.61,
+        7.27
+      ]
+    },
+    "OctA_1.1": {
+      "geomean_delta_pct": 2.42,
+      "ci95_pct": [
+        -3.45,
+        8.61
+      ]
+    },
+    "OctA_Q": {
+      "geomean_delta_pct": -1.829,
+      "ci95_pct": [
+        -3.85,
+        0.61
+      ]
+    },
+    "OctA_edges": {
+      "geomean_delta_pct": -0.389,
+      "ci95_pct": [
+        -1.92,
+        0.99
+      ]
+    },
+    "OctB_0.9": {
+      "geomean_delta_pct": -2.42,
+      "ci95_pct": [
+        -6.28,
+        1.58
+      ]
+    },
+    "OctB_1.0": {
+      "geomean_delta_pct": -2.508,
+      "ci95_pct": [
+        -6.78,
+        1.98
+      ]
+    },
+    "OctB_1.1": {
+      "geomean_delta_pct": -2.569,
+      "ci95_pct": [
+        -7.36,
+        2.53
+      ]
+    },
+    "OctB07_0.9": {
+      "geomean_delta_pct": -1.757,
+      "ci95_pct": [
+        -6.12,
+        2.84
+      ]
+    },
+    "OctB07_1.0": {
+      "geomean_delta_pct": -1.909,
+      "ci95_pct": [
+        -6.85,
+        3.39
+      ]
+    },
+    "OctB07_1.1": {
+      "geomean_delta_pct": -1.709,
+      "ci95_pct": [
+        -7.4,
+        4.51
+      ]
+    },
+    "OctC_1.0": {
+      "geomean_delta_pct": -2.654,
+      "ci95_pct": [
+        -7.82,
+        2.92
+      ]
+    }
+  },
+  "atg4_vs_atg8_direct": {
+    "gp_runtime_sec": {
+      "geomean_delta_pct": -0.206,
+      "ci95_pct": [
+        -1.92,
+        1.41
+      ]
+    },
+    "LG_HPWL": {
+      "geomean_delta_pct": -0.76,
+      "ci95_pct": [
+        -1.43,
+        -0.16
+      ]
+    },
+    "LG_OctATG": {
+      "geomean_delta_pct": -0.814,
+      "ci95_pct": [
+        -1.5,
+        -0.17
+      ]
+    },
+    "LG_ATG16": {
+      "geomean_delta_pct": -0.505,
+      "ci95_pct": [
+        -1.18,
+        0.15
+      ]
+    },
+    "LG_Steiner_Est": {
+      "geomean_delta_pct": -0.66,
+      "ci95_pct": [
+        -1.32,
+        -0.06
+      ]
+    },
+    "LG_OctMST": {
+      "geomean_delta_pct": -0.722,
+      "ci95_pct": [
+        -1.39,
+        -0.09
+      ]
+    },
+    "LG_EMST": {
+      "geomean_delta_pct": -0.512,
+      "ci95_pct": [
+        -1.18,
+        0.13
+      ]
+    },
+    "RUDY_top1pct": {
+      "geomean_delta_pct": -1.538,
+      "ci95_pct": [
+        -2.2,
+        -0.89
+      ]
+    },
+    "ManhA_0.9": {
+      "geomean_delta_pct": -4.45,
+      "ci95_pct": [
+        -6.94,
+        -1.92
+      ]
+    },
+    "ManhA_1.0": {
+      "geomean_delta_pct": -5.319,
+      "ci95_pct": [
+        -8.31,
+        -2.22
+      ]
+    },
+    "ManhA_1.1": {
+      "geomean_delta_pct": -6.317,
+      "ci95_pct": [
+        -9.75,
+        -2.64
+      ]
+    },
+    "ManhA_Q": {
+      "geomean_delta_pct": -0.406,
+      "ci95_pct": [
+        -1.28,
+        0.46
+      ]
+    },
+    "ManhA_edges": {
+      "geomean_delta_pct": -0.672,
+      "ci95_pct": [
+        -1.33,
+        -0.08
+      ]
+    },
+    "OctA_0.9": {
+      "geomean_delta_pct": -2.815,
+      "ci95_pct": [
+        -4.89,
+        -0.73
+      ]
+    },
+    "OctA_1.0": {
+      "geomean_delta_pct": -3.45,
+      "ci95_pct": [
+        -5.68,
+        -1.16
+      ]
+    },
+    "OctA_1.1": {
+      "geomean_delta_pct": -4.093,
+      "ci95_pct": [
+        -6.36,
+        -1.74
+      ]
+    },
+    "OctA_Q": {
+      "geomean_delta_pct": -0.892,
+      "ci95_pct": [
+        -1.83,
+        0.04
+      ]
+    },
+    "OctA_edges": {
+      "geomean_delta_pct": -0.691,
+      "ci95_pct": [
+        -1.31,
+        -0.09
+      ]
+    },
+    "OctB_0.9": {
+      "geomean_delta_pct": -1.803,
+      "ci95_pct": [
+        -3.82,
+        0.21
+      ]
+    },
+    "OctB_1.0": {
+      "geomean_delta_pct": -2.04,
+      "ci95_pct": [
+        -4.57,
+        0.39
+      ]
+    },
+    "OctB_1.1": {
+      "geomean_delta_pct": -2.578,
+      "ci95_pct": [
+        -5.85,
+        0.53
+      ]
+    },
+    "OctB07_0.9": {
+      "geomean_delta_pct": -2.252,
+      "ci95_pct": [
+        -4.9,
+        0.2
+      ]
+    },
+    "OctB07_1.0": {
+      "geomean_delta_pct": -2.91,
+      "ci95_pct": [
+        -6.04,
+        -0.07
+      ]
+    },
+    "OctB07_1.1": {
+      "geomean_delta_pct": -3.54,
+      "ci95_pct": [
+        -7.74,
+        0.18
+      ]
+    },
+    "OctC_1.0": {
+      "geomean_delta_pct": -2.677,
+      "ci95_pct": [
+        -6.3,
+        0.68
+      ]
+    }
+  }
+}

@@ -1,0 +1,844 @@
+{
+  "part_a_3d_audit": {
+    "total_nets_audited": 20000,
+    "theoretical_2pin_lower": 0.57735,
+    "theoretical_multipin_lower_thm2": 0.4714,
+    "observed_2pin_min": 0.57735,
+    "observed_multipin_min": 0.47141,
+    "observed_multipin_max": 0.66537,
+    "violations_2pin": 0,
+    "violations_multipin_thm2": 0,
+    "per_degree": {
+      "2": {
+        "n_samples": 4000,
+        "min_ratio": 0.47141,
+        "p05_ratio": 0.47622,
+        "mean_ratio": 0.53387,
+        "max_ratio": 0.66537
+      },
+      "3": {
+        "n_samples": 4000,
+        "min_ratio": 0.47324,
+        "p05_ratio": 0.49352,
+        "mean_ratio": 0.53219,
+        "max_ratio": 0.65368
+      },
+      "4": {
+        "n_samples": 4000,
+        "min_ratio": 0.47671,
+        "p05_ratio": 0.49772,
+        "mean_ratio": 0.53146,
+        "max_ratio": 0.63626
+      },
+      "8": {
+        "n_samples": 4000,
+        "min_ratio": 0.48469,
+        "p05_ratio": 0.50473,
+        "mean_ratio": 0.53621,
+        "max_ratio": 0.64445
+      },
+      "16": {
+        "n_samples": 2000,
+        "min_ratio": 0.48396,
+        "p05_ratio": 0.50586,
+        "mean_ratio": 0.54281,
+        "max_ratio": 0.62384
+      },
+      "32": {
+        "n_samples": 2000,
+        "min_ratio": 0.4819,
+        "p05_ratio": 0.5066,
+        "mean_ratio": 0.54993,
+        "max_ratio": 0.63262
+      }
+    },
+    "extremal_polytopes": {
+      "axis_segment": {
+        "W3": 0.66667,
+        "HPWL_3D": 1.0,
+        "ratio": 0.66667
+      },
+      "space_diagonal_2pin": {
+        "W3": 1.41421,
+        "HPWL_3D": 3.0,
+        "ratio": 0.4714
+      },
+      "octahedron_6pin": {
+        "W3": 2.82843,
+        "HPWL_3D": 6.0,
+        "ratio": 0.4714
+      },
+      "regular_tetrahedron_4pin": {
+        "W3": 4.0,
+        "HPWL_3D": 6.0,
+        "ratio": 0.66667
+      },
+      "unit_cube_8pin": {
+        "W3": 2.0,
+        "HPWL_3D": 3.0,
+        "ratio": 0.66667
+      }
+    }
+  },
+  "part_b_chiplet_placement": {
+    "AI-Acc-32-2T": {
+      "num_tiers": 2,
+      "num_chiplets": 32,
+      "num_nets": 180,
+      "modes": {
+        "hpwl_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 6063.3,
+              "Euclid3D_MST": 5716.68,
+              "OctRDL_TSV_MST": 6762.27,
+              "Manh3D_MST": 7711.88,
+              "TSV_Weighted_Span": 670.93,
+              "TSV_Cross_Nets": 129,
+              "Peak_Thermal_Flux": 3.2705,
+              "Top5pct_Thermal_Flux": 3.1202,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 5.338
+            },
+            {
+              "HPWL_3D": 5834.48,
+              "Euclid3D_MST": 5495.79,
+              "OctRDL_TSV_MST": 6334.96,
+              "Manh3D_MST": 7259.42,
+              "TSV_Weighted_Span": 534.67,
+              "TSV_Cross_Nets": 104,
+              "Peak_Thermal_Flux": 2.7098,
+              "Top5pct_Thermal_Flux": 2.4852,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.806
+            },
+            {
+              "HPWL_3D": 5681.4,
+              "Euclid3D_MST": 5351.24,
+              "OctRDL_TSV_MST": 6373.53,
+              "Manh3D_MST": 7338.11,
+              "TSV_Weighted_Span": 747.53,
+              "TSV_Cross_Nets": 142,
+              "Peak_Thermal_Flux": 3.2896,
+              "Top5pct_Thermal_Flux": 3.1162,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.825
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 5859.7267,
+              "std": 156.9287
+            },
+            "Euclid3D_MST": {
+              "mean": 5521.2367,
+              "std": 150.2714
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 6490.2533,
+              "std": 192.9883
+            },
+            "Manh3D_MST": {
+              "mean": 7436.47,
+              "std": 197.3762
+            },
+            "TSV_Weighted_Span": {
+              "mean": 651.0433,
+              "std": 88.0301
+            },
+            "TSV_Cross_Nets": {
+              "mean": 125.0,
+              "std": 15.7692
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 3.09,
+              "std": 0.2689
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 2.9072,
+              "std": 0.2984
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 3.6563,
+              "std": 1.1891
+            }
+          }
+        },
+        "oct_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 5800.47,
+              "Euclid3D_MST": 5373.89,
+              "OctRDL_TSV_MST": 6315.93,
+              "Manh3D_MST": 7295.56,
+              "TSV_Weighted_Span": 661.64,
+              "TSV_Cross_Nets": 128,
+              "Peak_Thermal_Flux": 3.3574,
+              "Top5pct_Thermal_Flux": 3.1619,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.515
+            },
+            {
+              "HPWL_3D": 6069.28,
+              "Euclid3D_MST": 5581.98,
+              "OctRDL_TSV_MST": 6469.8,
+              "Manh3D_MST": 7511.9,
+              "TSV_Weighted_Span": 576.86,
+              "TSV_Cross_Nets": 113,
+              "Peak_Thermal_Flux": 2.9157,
+              "Top5pct_Thermal_Flux": 2.6815,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.673
+            },
+            {
+              "HPWL_3D": 5940.46,
+              "Euclid3D_MST": 5450.18,
+              "OctRDL_TSV_MST": 6428.83,
+              "Manh3D_MST": 7463.75,
+              "TSV_Weighted_Span": 771.14,
+              "TSV_Cross_Nets": 145,
+              "Peak_Thermal_Flux": 3.237,
+              "Top5pct_Thermal_Flux": 3.0332,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.543
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 5936.7367,
+              "std": 109.7728
+            },
+            "Euclid3D_MST": {
+              "mean": 5468.6833,
+              "std": 85.954
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 6404.8533,
+              "std": 65.0649
+            },
+            "Manh3D_MST": {
+              "mean": 7423.7367,
+              "std": 92.7418
+            },
+            "TSV_Weighted_Span": {
+              "mean": 669.88,
+              "std": 79.5282
+            },
+            "TSV_Cross_Nets": {
+              "mean": 128.6667,
+              "std": 13.0724
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 3.17,
+              "std": 0.1864
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 2.9589,
+              "std": 0.203
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.577,
+              "std": 0.0688
+            }
+          }
+        },
+        "atg_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 5919.79,
+              "Euclid3D_MST": 5373.55,
+              "OctRDL_TSV_MST": 6316.54,
+              "Manh3D_MST": 7407.71,
+              "TSV_Weighted_Span": 619.61,
+              "TSV_Cross_Nets": 122,
+              "Peak_Thermal_Flux": 2.956,
+              "Top5pct_Thermal_Flux": 2.8413,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.622
+            },
+            {
+              "HPWL_3D": 5775.33,
+              "Euclid3D_MST": 5355.65,
+              "OctRDL_TSV_MST": 6361.73,
+              "Manh3D_MST": 7440.52,
+              "TSV_Weighted_Span": 725.12,
+              "TSV_Cross_Nets": 136,
+              "Peak_Thermal_Flux": 3.0574,
+              "Top5pct_Thermal_Flux": 2.802,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.555
+            },
+            {
+              "HPWL_3D": 5737.19,
+              "Euclid3D_MST": 5292.6,
+              "OctRDL_TSV_MST": 6270.07,
+              "Manh3D_MST": 7226.41,
+              "TSV_Weighted_Span": 705.11,
+              "TSV_Cross_Nets": 134,
+              "Peak_Thermal_Flux": 3.3897,
+              "Top5pct_Thermal_Flux": 3.2267,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.702
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 5810.77,
+              "std": 78.6456
+            },
+            "Euclid3D_MST": {
+              "mean": 5340.6,
+              "std": 34.7189
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 6316.1133,
+              "std": 37.4213
+            },
+            "Manh3D_MST": {
+              "mean": 7358.2133,
+              "std": 94.1567
+            },
+            "TSV_Weighted_Span": {
+              "mean": 683.28,
+              "std": 45.7566
+            },
+            "TSV_Cross_Nets": {
+              "mean": 130.6667,
+              "std": 6.1824
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 3.1344,
+              "std": 0.1852
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 2.9567,
+              "std": 0.1916
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.6263,
+              "std": 0.0601
+            }
+          }
+        }
+      }
+    },
+    "AI-Acc-64-4T": {
+      "num_tiers": 4,
+      "num_chiplets": 64,
+      "num_nets": 420,
+      "modes": {
+        "hpwl_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 14078.75,
+              "Euclid3D_MST": 12847.67,
+              "OctRDL_TSV_MST": 15950.32,
+              "Manh3D_MST": 17760.46,
+              "TSV_Weighted_Span": 3661.6,
+              "TSV_Cross_Nets": 385,
+              "Peak_Thermal_Flux": 6.7687,
+              "Top5pct_Thermal_Flux": 6.3569,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.562
+            },
+            {
+              "HPWL_3D": 14477.44,
+              "Euclid3D_MST": 13112.16,
+              "OctRDL_TSV_MST": 15911.95,
+              "Manh3D_MST": 17934.72,
+              "TSV_Weighted_Span": 3070.35,
+              "TSV_Cross_Nets": 360,
+              "Peak_Thermal_Flux": 6.1341,
+              "Top5pct_Thermal_Flux": 5.4797,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.625
+            },
+            {
+              "HPWL_3D": 14236.18,
+              "Euclid3D_MST": 12867.2,
+              "OctRDL_TSV_MST": 15968.14,
+              "Manh3D_MST": 17987.34,
+              "TSV_Weighted_Span": 3361.74,
+              "TSV_Cross_Nets": 373,
+              "Peak_Thermal_Flux": 5.5183,
+              "Top5pct_Thermal_Flux": 5.2977,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.714
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 14264.1233,
+              "std": 163.9594
+            },
+            "Euclid3D_MST": {
+              "mean": 12942.3433,
+              "std": 120.3429
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 15943.47,
+              "std": 23.4453
+            },
+            "Manh3D_MST": {
+              "mean": 17894.1733,
+              "std": 96.9593
+            },
+            "TSV_Weighted_Span": {
+              "mean": 3364.5633,
+              "std": 241.3851
+            },
+            "TSV_Cross_Nets": {
+              "mean": 372.6667,
+              "std": 10.2089
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 6.1404,
+              "std": 0.5105
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 5.7114,
+              "std": 0.4624
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.6337,
+              "std": 0.0624
+            }
+          }
+        },
+        "oct_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 14101.44,
+              "Euclid3D_MST": 12651.35,
+              "OctRDL_TSV_MST": 15514.35,
+              "Manh3D_MST": 17758.55,
+              "TSV_Weighted_Span": 2938.17,
+              "TSV_Cross_Nets": 365,
+              "Peak_Thermal_Flux": 5.0337,
+              "Top5pct_Thermal_Flux": 4.8161,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.726
+            },
+            {
+              "HPWL_3D": 14853.99,
+              "Euclid3D_MST": 13183.72,
+              "OctRDL_TSV_MST": 16099.65,
+              "Manh3D_MST": 18537.97,
+              "TSV_Weighted_Span": 2972.15,
+              "TSV_Cross_Nets": 356,
+              "Peak_Thermal_Flux": 5.9598,
+              "Top5pct_Thermal_Flux": 5.4907,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.656
+            },
+            {
+              "HPWL_3D": 14612.22,
+              "Euclid3D_MST": 12970.63,
+              "OctRDL_TSV_MST": 16001.35,
+              "Manh3D_MST": 18366.4,
+              "TSV_Weighted_Span": 3240.55,
+              "TSV_Cross_Nets": 359,
+              "Peak_Thermal_Flux": 5.7665,
+              "Top5pct_Thermal_Flux": 5.4944,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.609
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 14522.55,
+              "std": 313.702
+            },
+            "Euclid3D_MST": {
+              "mean": 12935.2333,
+              "std": 218.7756
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 15871.7833,
+              "std": 255.9097
+            },
+            "Manh3D_MST": {
+              "mean": 18220.9733,
+              "std": 334.4005
+            },
+            "TSV_Weighted_Span": {
+              "mean": 3050.29,
+              "std": 135.2475
+            },
+            "TSV_Cross_Nets": {
+              "mean": 360.0,
+              "std": 3.7417
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 5.5867,
+              "std": 0.3989
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 5.2671,
+              "std": 0.3189
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.6637,
+              "std": 0.0481
+            }
+          }
+        },
+        "atg_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 14511.59,
+              "Euclid3D_MST": 12777.11,
+              "OctRDL_TSV_MST": 16109.5,
+              "Manh3D_MST": 18354.47,
+              "TSV_Weighted_Span": 3562.69,
+              "TSV_Cross_Nets": 381,
+              "Peak_Thermal_Flux": 6.8659,
+              "Top5pct_Thermal_Flux": 6.5503,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.759
+            },
+            {
+              "HPWL_3D": 14830.79,
+              "Euclid3D_MST": 13113.09,
+              "OctRDL_TSV_MST": 16331.92,
+              "Manh3D_MST": 18686.44,
+              "TSV_Weighted_Span": 3280.3,
+              "TSV_Cross_Nets": 375,
+              "Peak_Thermal_Flux": 6.5059,
+              "Top5pct_Thermal_Flux": 6.1204,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.613
+            },
+            {
+              "HPWL_3D": 14803.68,
+              "Euclid3D_MST": 13015.88,
+              "OctRDL_TSV_MST": 16337.31,
+              "Manh3D_MST": 18629.28,
+              "TSV_Weighted_Span": 3573.62,
+              "TSV_Cross_Nets": 382,
+              "Peak_Thermal_Flux": 5.7932,
+              "Top5pct_Thermal_Flux": 5.5922,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.454
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 14715.3533,
+              "std": 144.5069
+            },
+            "Euclid3D_MST": {
+              "mean": 12968.6933,
+              "std": 141.1632
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 16259.5767,
+              "std": 106.143
+            },
+            "Manh3D_MST": {
+              "mean": 18556.73,
+              "std": 144.9107
+            },
+            "TSV_Weighted_Span": {
+              "mean": 3472.2033,
+              "std": 135.7695
+            },
+            "TSV_Cross_Nets": {
+              "mean": 379.3333,
+              "std": 3.0912
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 6.3883,
+              "std": 0.4457
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 6.0876,
+              "std": 0.3918
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.6087,
+              "std": 0.1246
+            }
+          }
+        }
+      }
+    },
+    "AI-Acc-96-4T": {
+      "num_tiers": 4,
+      "num_chiplets": 96,
+      "num_nets": 650,
+      "modes": {
+        "hpwl_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 22345.2,
+              "Euclid3D_MST": 20237.58,
+              "OctRDL_TSV_MST": 24807.66,
+              "Manh3D_MST": 28198.94,
+              "TSV_Weighted_Span": 4682.49,
+              "TSV_Cross_Nets": 549,
+              "Peak_Thermal_Flux": 10.1554,
+              "Top5pct_Thermal_Flux": 9.3662,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.699
+            },
+            {
+              "HPWL_3D": 22107.25,
+              "Euclid3D_MST": 20103.06,
+              "OctRDL_TSV_MST": 24779.43,
+              "Manh3D_MST": 28124.69,
+              "TSV_Weighted_Span": 4781.36,
+              "TSV_Cross_Nets": 557,
+              "Peak_Thermal_Flux": 7.9423,
+              "Top5pct_Thermal_Flux": 7.6099,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.992
+            },
+            {
+              "HPWL_3D": 22766.53,
+              "Euclid3D_MST": 20605.08,
+              "OctRDL_TSV_MST": 25437.85,
+              "Manh3D_MST": 28918.45,
+              "TSV_Weighted_Span": 4845.43,
+              "TSV_Cross_Nets": 554,
+              "Peak_Thermal_Flux": 9.2462,
+              "Top5pct_Thermal_Flux": 8.7529,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.529
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 22406.3267,
+              "std": 272.5985
+            },
+            "Euclid3D_MST": {
+              "mean": 20315.24,
+              "std": 212.1781
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 25008.3133,
+              "std": 303.9469
+            },
+            "Manh3D_MST": {
+              "mean": 28414.0267,
+              "std": 357.9669
+            },
+            "TSV_Weighted_Span": {
+              "mean": 4769.76,
+              "std": 67.0238
+            },
+            "TSV_Cross_Nets": {
+              "mean": 553.3333,
+              "std": 3.2998
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 9.1146,
+              "std": 0.9083
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 8.5763,
+              "std": 0.7278
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.74,
+              "std": 0.1912
+            }
+          }
+        },
+        "oct_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 22886.58,
+              "Euclid3D_MST": 20407.67,
+              "OctRDL_TSV_MST": 24893.19,
+              "Manh3D_MST": 28786.5,
+              "TSV_Weighted_Span": 4303.93,
+              "TSV_Cross_Nets": 524,
+              "Peak_Thermal_Flux": 10.499,
+              "Top5pct_Thermal_Flux": 9.7904,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.455
+            },
+            {
+              "HPWL_3D": 22239.46,
+              "Euclid3D_MST": 20098.17,
+              "OctRDL_TSV_MST": 24507.84,
+              "Manh3D_MST": 28038.64,
+              "TSV_Weighted_Span": 4255.7,
+              "TSV_Cross_Nets": 515,
+              "Peak_Thermal_Flux": 7.4627,
+              "Top5pct_Thermal_Flux": 7.1474,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.537
+            },
+            {
+              "HPWL_3D": 22620.04,
+              "Euclid3D_MST": 20330.97,
+              "OctRDL_TSV_MST": 24829.32,
+              "Manh3D_MST": 28592.91,
+              "TSV_Weighted_Span": 4421.92,
+              "TSV_Cross_Nets": 512,
+              "Peak_Thermal_Flux": 8.4106,
+              "Top5pct_Thermal_Flux": 7.8078,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.413
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 22582.0267,
+              "std": 265.5495
+            },
+            "Euclid3D_MST": {
+              "mean": 20278.9367,
+              "std": 131.6008
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 24743.45,
+              "std": 168.6296
+            },
+            "Manh3D_MST": {
+              "mean": 28472.6833,
+              "std": 316.9274
+            },
+            "TSV_Weighted_Span": {
+              "mean": 4327.1833,
+              "std": 69.8227
+            },
+            "TSV_Cross_Nets": {
+              "mean": 517.0,
+              "std": 5.099
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 8.7908,
+              "std": 1.2684
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 8.2485,
+              "std": 1.1231
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.4683,
+              "std": 0.0515
+            }
+          }
+        },
+        "atg_3d": {
+          "runs": [
+            {
+              "HPWL_3D": 22723.65,
+              "Euclid3D_MST": 20159.06,
+              "OctRDL_TSV_MST": 25082.38,
+              "Manh3D_MST": 28730.91,
+              "TSV_Weighted_Span": 5276.8,
+              "TSV_Cross_Nets": 571,
+              "Peak_Thermal_Flux": 9.8942,
+              "Top5pct_Thermal_Flux": 9.2631,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.503
+            },
+            {
+              "HPWL_3D": 21596.35,
+              "Euclid3D_MST": 19522.74,
+              "OctRDL_TSV_MST": 24208.45,
+              "Manh3D_MST": 27749.61,
+              "TSV_Weighted_Span": 4858.72,
+              "TSV_Cross_Nets": 543,
+              "Peak_Thermal_Flux": 9.137,
+              "Top5pct_Thermal_Flux": 8.4549,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.614
+            },
+            {
+              "HPWL_3D": 22707.76,
+              "Euclid3D_MST": 20322.64,
+              "OctRDL_TSV_MST": 25209.97,
+              "Manh3D_MST": 28983.85,
+              "TSV_Weighted_Span": 4960.2,
+              "TSV_Cross_Nets": 560,
+              "Peak_Thermal_Flux": 9.4077,
+              "Top5pct_Thermal_Flux": 8.8035,
+              "Max_SameTier_Overlap_mm": 0.0,
+              "runtime_sec": 2.711
+            }
+          ],
+          "summary": {
+            "HPWL_3D": {
+              "mean": 22342.5867,
+              "std": 527.7089
+            },
+            "Euclid3D_MST": {
+              "mean": 20001.48,
+              "std": 345.0445
+            },
+            "OctRDL_TSV_MST": {
+              "mean": 24833.6,
+              "std": 445.1061
+            },
+            "Manh3D_MST": {
+              "mean": 28488.1233,
+              "std": 532.3195
+            },
+            "TSV_Weighted_Span": {
+              "mean": 5031.9067,
+              "std": 178.0526
+            },
+            "TSV_Cross_Nets": {
+              "mean": 558.0,
+              "std": 11.5181
+            },
+            "Peak_Thermal_Flux": {
+              "mean": 9.4796,
+              "std": 0.3133
+            },
+            "Top5pct_Thermal_Flux": {
+              "mean": 8.8405,
+              "std": 0.331
+            },
+            "Max_SameTier_Overlap_mm": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "runtime_sec": {
+              "mean": 2.6093,
+              "std": 0.085
+            }
+          }
+        }
+      }
+    }
+  }
+}

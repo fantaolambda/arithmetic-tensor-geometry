@@ -1,0 +1,31 @@
+﻿ℹ [17/19] Replayed ATGCS
+info: ATGCS.lean:20:0: 'ATGCS.det_eq_zero_of_rank_rows_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:21:0: 'ATGCS.general_modulus_minor_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:22:0: 'ATGCS.spectral_modular_rank_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:23:0: 'ATGCS.effective_rank_kernel_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:24:0: 'ATGCS.effective_rank_zero_loss_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:25:0: 'ATGCS.collapse_exact_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:26:0: 'ATGCS.collapse_frobenius_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:27:0: 'ATGCS.collapse_sharpness_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:28:0: 'ATGCS.cut_rank_blindness_ghz_vs_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:29:0: 'ATGCS.atg_finite_n_wire_lower_bound' does not depend on any axioms
+info: ATGCS.lean:30:0: 'ATGCS.atg_strict_separation_over_cut_bound' does not depend on any axioms
+info: ATGCS.lean:31:0: 'ATGCS.OR.atg_vlsi_hpwl_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:32:0: 'ATGCS.OR.hpwl_upper_tight_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:33:0: 'ATGCS.OR.hpwl_lower_tight_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:34:0: 'ATGCS.OR.width_translation_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:35:0: 'ATGCS.OR.vlsi_quantized_modular_hpwl_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:36:0: 'ATGCS.abelian_code_goursat_identical' does not depend on any axioms
+info: ATGCS.lean:37:0: 'ATGCS.abelian_code_goursat_disjoint' does not depend on any axioms
+info: ATGCS.lean:38:0: 'ATGCS.abelian_code_coset_minor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:39:0: 'ATGCS.codeSize_eq_proj1_mul_ker2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:40:0: 'ATGCS.abelian_code_cut_rank_identity' depends on axioms: [propext]
+info: ATGCS.lean:41:0: 'ATGCS.parityCode_cut_rank_eq_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:43:0: 'ATGCS.used_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:44:0: 'ATGCS.used_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:45:0: 'ATGCS.budget_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:46:0: 'ATGCS.divisible_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:47:0: 'ATGCS.budget_regression' depends on axioms: [propext]
+info: ATGCS.lean:48:0: 'ATGCS.head_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGCS.lean:49:0: 'ATGCS.head_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19 jobs).

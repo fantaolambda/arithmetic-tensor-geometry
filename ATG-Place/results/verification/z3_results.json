@@ -1,0 +1,48 @@
+{
+  "all_passed": true,
+  "total": 7,
+  "checks": [
+    {
+      "name": "Thm 1: 2D (1/sqrt(2)) HPWL <= ||.||_2 <= HPWL",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0129
+    },
+    {
+      "name": "Thm 2a: 3D (1/sqrt(3)) HPWL_3D <= ||.||_2 <= HPWL_3D",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0042
+    },
+    {
+      "name": "Thm 3a: K=4 Crofton-ATG == Physical Octilinear RDL (exact)",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0099
+    },
+    {
+      "name": "Thm 3b: ||.||_2 <= Delta_oct^(4) <= sec(pi/8) ||.||_2",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0428
+    },
+    {
+      "name": "Thm 3c: Tightness witness at 22.5 deg attains exact sec(pi/8)",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0026
+    },
+    {
+      "name": "Thm 4a: Octilinear sensitivity bound 4*(sqrt(2)-1) <= 2",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0021
+    },
+    {
+      "name": "Thm 4b: Anisotropy reduction (sqrt(2)-1)/(sec(pi/8)-1) > 5.0x",
+      "z3_result": "unsat",
+      "passed": true,
+      "time_sec": 0.0026
+    }
+  ]
+}

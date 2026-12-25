@@ -1,0 +1,91 @@
+{
+  "solver": "Z3 SMT",
+  "total_checks": 14,
+  "all_passed": true,
+  "checks": [
+    {
+      "property": "Thm4a_edge_lower_sq: (|dx|+|dy|)^2 <= 2(dx^2+dy^2)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0039
+    },
+    {
+      "property": "Thm4a_edge_upper_sq: dx^2+dy^2 <= (|dx|+|dy|)^2",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0029
+    },
+    {
+      "property": "Thm4b_lower_equality_iff: (ax+ay)^2 == 2(dx^2+dy^2) <-> ax == ay",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0037
+    },
+    {
+      "property": "Thm4b_upper_equality_iff: dx^2+dy^2 == (ax+ay)^2 <-> (dx==0 or dy==0)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0026
+    },
+    {
+      "property": "Thm3b_ATG_finite_n_wire_lower_bound",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.004
+    },
+    {
+      "property": "Cor4d_VLSI_quantized_HPWL_lower_bound",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0054
+    },
+    {
+      "property": "Thm1a_symbolic_3x3_rank1_divisibility_(D=1,M=2)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0023
+    },
+    {
+      "property": "Thm1a_symbolic_3x3_rank1_divisibility_(D=4,M=8)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0012
+    },
+    {
+      "property": "Thm1a_symbolic_3x3_rank1_divisibility_(D=6,M=15)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0012
+    },
+    {
+      "property": "Thm1a_symbolic_3x3_rank1_divisibility_(D=9,M=210)",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0013
+    },
+    {
+      "property": "Thm2b_symbolic_collapse_error_block_k=2_all_M>=2",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0009
+    },
+    {
+      "property": "Thm2b_symbolic_collapse_error_block_k=3_all_M>=2",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.0156
+    },
+    {
+      "property": "Thm2b_symbolic_collapse_error_block_k=4_all_M>=2",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.084
+    },
+    {
+      "property": "Thm5c_abelian_code_cut_rank_identity",
+      "status": "PROVED (UNSAT of negation)",
+      "passed": true,
+      "time_sec": 0.102
+    }
+  ]
+}

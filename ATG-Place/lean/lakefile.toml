@@ -1,0 +1,6 @@
+name = "atgplace"
+version = "0.1.0"
+defaultTargets = ["ATGPlace"]
+
+[[lean_lib]]
+name = "ATGPlace"

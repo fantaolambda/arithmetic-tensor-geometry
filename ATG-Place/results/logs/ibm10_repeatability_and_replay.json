@@ -1,0 +1,654 @@
+{
+  "same_seed_repeatability": {
+    "hpwl": {
+      "hpwls": [
+        30157768.65,
+        30157768.65,
+        30157768.65
+      ],
+      "max_coord_drift_x": 0.0,
+      "max_coord_drift_y": 0.0,
+      "max_hpwl_drift": 0.0,
+      "bitwise_identical": true
+    },
+    "atg4": {
+      "hpwls": [
+        30081830.87,
+        30081830.87,
+        30081830.87
+      ],
+      "max_coord_drift_x": 0.0,
+      "max_coord_drift_y": 0.0,
+      "max_hpwl_drift": 0.0,
+      "bitwise_identical": true
+    },
+    "atg8": {
+      "hpwls": [
+        30226818.28,
+        30226818.28,
+        30226818.28
+      ],
+      "max_coord_drift_x": 0.0,
+      "max_coord_drift_y": 0.0,
+      "max_hpwl_drift": 0.0,
+      "bitwise_identical": true
+    },
+    "atg_hybrid": {
+      "hpwls": [
+        30257080.97,
+        30257080.97,
+        30257080.97
+      ],
+      "max_coord_drift_x": 0.0,
+      "max_coord_drift_y": 0.0,
+      "max_hpwl_drift": 0.0,
+      "bitwise_identical": true
+    }
+  },
+  "same_gp_replay": {
+    "hpwl": {
+      "same_gp_verified_max_diff": 0.0,
+      "same_gp_verified_max_diff_x": 0.0,
+      "same_gp_verified_max_diff_y": 0.0,
+      "same_gp_verified_hpwl_diff": 0.0,
+      "same_gp_verified_ovfl_diff": 0.0,
+      "legacy": {
+        "stage_diagnostics": {
+          "gp_iters": 342,
+          "gp_overflow": 0.058209,
+          "gp_lambda": 0.0007306056460426171,
+          "ref_iters": 25,
+          "ref_overflow": 0.043849,
+          "fillers_evicted": 0,
+          "hpwl_gp": {
+            "total": 28606017.26584606,
+            "std_only": 19321499.90332812,
+            "mixed": 4630565.0087314695,
+            "mac_only_or_term": 4653952.3537864685
+          },
+          "hpwl_macro_lg": {
+            "total": 28741141.69283299,
+            "std_only": 19321499.90332812,
+            "mixed": 4727512.578271732,
+            "mac_only_or_term": 4692129.211233139
+          },
+          "hpwl_refinement": {
+            "total": 28008170.61924754,
+            "std_only": 18594628.383795023,
+            "mixed": 4721413.024219379,
+            "mac_only_or_term": 4692129.211233139
+          },
+          "hpwl_final": {
+            "total": 30136289.796333,
+            "std_only": 20513049.26805806,
+            "mixed": 4931111.317041799,
+            "mac_only_or_term": 4692129.211233139
+          },
+          "macro_disp": {
+            "mean": 25.734,
+            "p95": 90.968,
+            "p99": 441.993,
+            "max": 837.55
+          },
+          "std_ref_disp": {
+            "mean": 28.581,
+            "p95": 83.547,
+            "p99": 148.618,
+            "max": 487.328
+          },
+          "std_abacus_disp": {
+            "mean": 49.219,
+            "p95": 143.307,
+            "p99": 345.692,
+            "max": 859.65
+          },
+          "std_total_disp": {
+            "mean": 57.545,
+            "p95": 159.943,
+            "p99": 353.786,
+            "max": 1005.115
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30136289.796333,
+          "OctATG_WL": 25805627.685918294,
+          "ATG16_Euclid_WL": 24670943.310159024,
+          "RSMT": 32784627.938896447,
+          "OctMST": 28715961.764492143,
+          "EuclidMST": 27369615.152600545,
+          "HighDeg_RSMT": 16539000.52813895,
+          "HighDeg_OctMST": 14700019.2302002,
+          "RUDY_peak": 81088.44850937913,
+          "RUDY_top1pct": 67354.3292114559,
+          "RUDY_top5pct": 55509.15311714058,
+          "RUDY_mean": 12497.64583067695
+        }
+      },
+      "revision4": {
+        "stage_diagnostics": {
+          "gp_iters": 342,
+          "gp_overflow": 0.058209,
+          "gp_lambda": 0.0007306056460426171,
+          "ref_iters": 25,
+          "ref_overflow": 0.047168,
+          "fillers_evicted": 2825,
+          "hpwl_gp": {
+            "total": 28606017.26584606,
+            "std_only": 19321499.90332812,
+            "mixed": 4630565.0087314695,
+            "mac_only_or_term": 4653952.3537864685
+          },
+          "hpwl_macro_lg": {
+            "total": 28714313.518781707,
+            "std_only": 19321499.90332812,
+            "mixed": 4726679.903967723,
+            "mac_only_or_term": 4666133.711485863
+          },
+          "hpwl_refinement": {
+            "total": 28299804.687302157,
+            "std_only": 18968889.47755146,
+            "mixed": 4664781.498264834,
+            "mac_only_or_term": 4666133.711485863
+          },
+          "hpwl_final": {
+            "total": 30157768.65313165,
+            "std_only": 20636483.146148324,
+            "mixed": 4855151.795497462,
+            "mac_only_or_term": 4666133.711485863
+          },
+          "macro_disp": {
+            "mean": 17.259,
+            "p95": 51.895,
+            "p99": 192.228,
+            "max": 777.011
+          },
+          "std_ref_disp": {
+            "mean": 38.411,
+            "p95": 113.749,
+            "p99": 197.391,
+            "max": 712.72
+          },
+          "std_abacus_disp": {
+            "mean": 36.179,
+            "p95": 119.336,
+            "p99": 231.448,
+            "max": 800.439
+          },
+          "std_total_disp": {
+            "mean": 50.834,
+            "p95": 156.804,
+            "p99": 291.476,
+            "max": 803.567
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30157768.65313165,
+          "OctATG_WL": 25828267.194710232,
+          "ATG16_Euclid_WL": 24690639.815002486,
+          "RSMT": 32834550.81675911,
+          "OctMST": 28769515.36244525,
+          "EuclidMST": 27418546.710206445,
+          "HighDeg_RSMT": 16635971.072213098,
+          "HighDeg_OctMST": 14792190.423452064,
+          "RUDY_peak": 83941.61091598608,
+          "RUDY_top1pct": 68249.05156253476,
+          "RUDY_top5pct": 56008.17752558604,
+          "RUDY_mean": 12547.777485218849
+        }
+      }
+    },
+    "atg4": {
+      "same_gp_verified_max_diff": 0.0,
+      "same_gp_verified_max_diff_x": 0.0,
+      "same_gp_verified_max_diff_y": 0.0,
+      "same_gp_verified_hpwl_diff": 0.0,
+      "same_gp_verified_ovfl_diff": 0.0,
+      "legacy": {
+        "stage_diagnostics": {
+          "gp_iters": 339,
+          "gp_overflow": 0.058101,
+          "gp_lambda": 0.0005003968594625686,
+          "ref_iters": 25,
+          "ref_overflow": 0.047536,
+          "fillers_evicted": 0,
+          "hpwl_gp": {
+            "total": 28529470.930807814,
+            "std_only": 19286995.17052126,
+            "mixed": 4576123.757551417,
+            "mac_only_or_term": 4666352.002735138
+          },
+          "hpwl_macro_lg": {
+            "total": 28681345.76594661,
+            "std_only": 19286995.17052126,
+            "mixed": 4654419.773134932,
+            "mac_only_or_term": 4739930.8222904205
+          },
+          "hpwl_refinement": {
+            "total": 28019764.412596807,
+            "std_only": 18644620.259482265,
+            "mixed": 4635213.330824122,
+            "mac_only_or_term": 4739930.8222904205
+          },
+          "hpwl_final": {
+            "total": 30730288.34527521,
+            "std_only": 20963094.02948302,
+            "mixed": 5027263.4935017675,
+            "mac_only_or_term": 4739930.8222904205
+          },
+          "macro_disp": {
+            "mean": 43.331,
+            "p95": 244.107,
+            "p99": 522.828,
+            "max": 959.64
+          },
+          "std_ref_disp": {
+            "mean": 29.507,
+            "p95": 92.79,
+            "p99": 166.421,
+            "max": 510.424
+          },
+          "std_abacus_disp": {
+            "mean": 59.536,
+            "p95": 164.171,
+            "p99": 464.171,
+            "max": 1390.946
+          },
+          "std_total_disp": {
+            "mean": 70.336,
+            "p95": 200.511,
+            "p99": 499.886,
+            "max": 1446.047
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30730288.34527521,
+          "OctATG_WL": 25388255.368522316,
+          "ATG16_Euclid_WL": 24242392.185635056,
+          "RSMT": 33154663.513786644,
+          "OctMST": 28214784.435630098,
+          "EuclidMST": 26873926.33753039,
+          "HighDeg_RSMT": 16652036.484039918,
+          "HighDeg_OctMST": 14463483.393024903,
+          "RUDY_peak": 83296.99094798621,
+          "RUDY_top1pct": 67762.41862334915,
+          "RUDY_top5pct": 57325.69545976291,
+          "RUDY_mean": 12749.843471561557
+        }
+      },
+      "revision4": {
+        "stage_diagnostics": {
+          "gp_iters": 339,
+          "gp_overflow": 0.058101,
+          "gp_lambda": 0.0005003968594625686,
+          "ref_iters": 25,
+          "ref_overflow": 0.049006,
+          "fillers_evicted": 3438,
+          "hpwl_gp": {
+            "total": 28529470.930807814,
+            "std_only": 19286995.17052126,
+            "mixed": 4576123.757551417,
+            "mac_only_or_term": 4666352.002735138
+          },
+          "hpwl_macro_lg": {
+            "total": 28622114.497144684,
+            "std_only": 19286995.17052126,
+            "mixed": 4638622.0815176815,
+            "mac_only_or_term": 4696497.245105743
+          },
+          "hpwl_refinement": {
+            "total": 28337475.277856097,
+            "std_only": 19045512.316322446,
+            "mixed": 4595465.716427907,
+            "mac_only_or_term": 4696497.245105743
+          },
+          "hpwl_final": {
+            "total": 30081830.87132542,
+            "std_only": 20530360.9912526,
+            "mixed": 4854972.634967074,
+            "mac_only_or_term": 4696497.245105743
+          },
+          "macro_disp": {
+            "mean": 25.854,
+            "p95": 58.668,
+            "p99": 354.635,
+            "max": 676.824
+          },
+          "std_ref_disp": {
+            "mean": 48.504,
+            "p95": 150.274,
+            "p99": 282.057,
+            "max": 1280.273
+          },
+          "std_abacus_disp": {
+            "mean": 37.376,
+            "p95": 129.077,
+            "p99": 288.838,
+            "max": 754.031
+          },
+          "std_total_disp": {
+            "mean": 62.365,
+            "p95": 198.611,
+            "p99": 411.385,
+            "max": 1262.733
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30081830.87132542,
+          "OctATG_WL": 24830398.243245725,
+          "ATG16_Euclid_WL": 23705077.79168441,
+          "RSMT": 32511929.059074342,
+          "OctMST": 27632639.965619493,
+          "EuclidMST": 26311542.82572965,
+          "HighDeg_RSMT": 16354101.692645654,
+          "HighDeg_OctMST": 14189214.199205508,
+          "RUDY_peak": 83808.07039622219,
+          "RUDY_top1pct": 67758.12182256702,
+          "RUDY_top5pct": 57743.9929738017,
+          "RUDY_mean": 12571.264224480396
+        }
+      }
+    },
+    "atg8": {
+      "same_gp_verified_max_diff": 0.0,
+      "same_gp_verified_max_diff_x": 0.0,
+      "same_gp_verified_max_diff_y": 0.0,
+      "same_gp_verified_hpwl_diff": 0.0,
+      "same_gp_verified_ovfl_diff": 0.0,
+      "legacy": {
+        "stage_diagnostics": {
+          "gp_iters": 339,
+          "gp_overflow": 0.059436,
+          "gp_lambda": 0.0005194584595174971,
+          "ref_iters": 25,
+          "ref_overflow": 0.049532,
+          "fillers_evicted": 0,
+          "hpwl_gp": {
+            "total": 27315010.912337884,
+            "std_only": 18156682.120173573,
+            "mixed": 4512329.741726384,
+            "mac_only_or_term": 4645999.050437927
+          },
+          "hpwl_macro_lg": {
+            "total": 27543882.996015772,
+            "std_only": 18156682.120173573,
+            "mixed": 4653645.3346282095,
+            "mac_only_or_term": 4733555.541213989
+          },
+          "hpwl_refinement": {
+            "total": 27571900.809353575,
+            "std_only": 18137705.01556945,
+            "mixed": 4700640.252570137,
+            "mac_only_or_term": 4733555.541213989
+          },
+          "hpwl_final": {
+            "total": 30812815.770416424,
+            "std_only": 20880374.301974714,
+            "mixed": 5198885.927227721,
+            "mac_only_or_term": 4733555.541213989
+          },
+          "macro_disp": {
+            "mean": 50.661,
+            "p95": 263.763,
+            "p99": 651.542,
+            "max": 988.352
+          },
+          "std_ref_disp": {
+            "mean": 35.76,
+            "p95": 98.179,
+            "p99": 174.36,
+            "max": 1118.909
+          },
+          "std_abacus_disp": {
+            "mean": 83.024,
+            "p95": 216.859,
+            "p99": 669.764,
+            "max": 1393.187
+          },
+          "std_total_disp": {
+            "mean": 101.891,
+            "p95": 249.269,
+            "p99": 726.996,
+            "max": 1514.216
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30812815.770416424,
+          "OctATG_WL": 25501556.65066145,
+          "ATG16_Euclid_WL": 24289387.484803673,
+          "RSMT": 33191280.26058358,
+          "OctMST": 28288783.707706455,
+          "EuclidMST": 26884331.909517277,
+          "HighDeg_RSMT": 16283030.831933483,
+          "HighDeg_OctMST": 14169008.37203012,
+          "RUDY_peak": 78621.065225771,
+          "RUDY_top1pct": 68368.9883054389,
+          "RUDY_top5pct": 57010.971969972605,
+          "RUDY_mean": 12870.367036472031
+        }
+      },
+      "revision4": {
+        "stage_diagnostics": {
+          "gp_iters": 339,
+          "gp_overflow": 0.059436,
+          "gp_lambda": 0.0005194584595174971,
+          "ref_iters": 25,
+          "ref_overflow": 0.051398,
+          "fillers_evicted": 4346,
+          "hpwl_gp": {
+            "total": 27315010.912337884,
+            "std_only": 18156682.120173573,
+            "mixed": 4512329.741726384,
+            "mac_only_or_term": 4645999.050437927
+          },
+          "hpwl_macro_lg": {
+            "total": 27430780.479521498,
+            "std_only": 18156682.120173573,
+            "mixed": 4601939.510043725,
+            "mac_only_or_term": 4672158.849304199
+          },
+          "hpwl_refinement": {
+            "total": 27963541.48928772,
+            "std_only": 18704201.359233975,
+            "mixed": 4587181.2807495445,
+            "mac_only_or_term": 4672158.849304199
+          },
+          "hpwl_final": {
+            "total": 30226818.280363306,
+            "std_only": 20628496.050160885,
+            "mixed": 4926163.380898222,
+            "mac_only_or_term": 4672158.849304199
+          },
+          "macro_disp": {
+            "mean": 26.266,
+            "p95": 99.054,
+            "p99": 275.84,
+            "max": 921.361
+          },
+          "std_ref_disp": {
+            "mean": 46.996,
+            "p95": 134.018,
+            "p99": 256.043,
+            "max": 1459.411
+          },
+          "std_abacus_disp": {
+            "mean": 50.308,
+            "p95": 168.07,
+            "p99": 306.266,
+            "max": 1027.395
+          },
+          "std_total_disp": {
+            "mean": 71.873,
+            "p95": 225.438,
+            "p99": 428.165,
+            "max": 1429.696
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30226818.280363306,
+          "OctATG_WL": 24965705.63858821,
+          "ATG16_Euclid_WL": 23765443.006647203,
+          "RSMT": 32626249.48462218,
+          "OctMST": 27759380.583927333,
+          "EuclidMST": 26368564.93409984,
+          "HighDeg_RSMT": 16117985.553795919,
+          "HighDeg_OctMST": 14025906.78463339,
+          "RUDY_peak": 81264.05876592867,
+          "RUDY_top1pct": 70712.42552369011,
+          "RUDY_top5pct": 59016.11540777787,
+          "RUDY_mean": 12757.598977526153
+        }
+      }
+    },
+    "atg_hybrid": {
+      "same_gp_verified_max_diff": 0.0,
+      "same_gp_verified_max_diff_x": 0.0,
+      "same_gp_verified_max_diff_y": 0.0,
+      "same_gp_verified_hpwl_diff": 0.0,
+      "same_gp_verified_ovfl_diff": 0.0,
+      "legacy": {
+        "stage_diagnostics": {
+          "gp_iters": 338,
+          "gp_overflow": 0.059888,
+          "gp_lambda": 0.0004936075731781962,
+          "ref_iters": 25,
+          "ref_overflow": 0.050051,
+          "fillers_evicted": 0,
+          "hpwl_gp": {
+            "total": 27001799.881063834,
+            "std_only": 17896649.83906412,
+            "mixed": 4457229.338424578,
+            "mac_only_or_term": 4647920.703575134
+          },
+          "hpwl_macro_lg": {
+            "total": 27106952.618997946,
+            "std_only": 17896649.83906412,
+            "mixed": 4536104.688358203,
+            "mac_only_or_term": 4674198.091575623
+          },
+          "hpwl_refinement": {
+            "total": 26923809.62226273,
+            "std_only": 17673854.76564133,
+            "mixed": 4575756.765045777,
+            "mac_only_or_term": 4674198.091575623
+          },
+          "hpwl_final": {
+            "total": 30026692.195772484,
+            "std_only": 20190931.044987142,
+            "mixed": 5161563.059209719,
+            "mac_only_or_term": 4674198.091575623
+          },
+          "macro_disp": {
+            "mean": 23.603,
+            "p95": 83.066,
+            "p99": 344.498,
+            "max": 863.655
+          },
+          "std_ref_disp": {
+            "mean": 32.191,
+            "p95": 83.783,
+            "p99": 143.315,
+            "max": 1006.259
+          },
+          "std_abacus_disp": {
+            "mean": 71.611,
+            "p95": 197.527,
+            "p99": 558.688,
+            "max": 1392.11
+          },
+          "std_total_disp": {
+            "mean": 89.565,
+            "p95": 227.569,
+            "p99": 592.191,
+            "max": 1510.442
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30026692.195772484,
+          "OctATG_WL": 25416392.9936448,
+          "ATG16_Euclid_WL": 24264487.233742636,
+          "RSMT": 32581803.113994807,
+          "OctMST": 28267269.090549245,
+          "EuclidMST": 26910286.767896533,
+          "HighDeg_RSMT": 15954836.731958762,
+          "HighDeg_OctMST": 14110667.178990696,
+          "RUDY_peak": 76945.58798790789,
+          "RUDY_top1pct": 66401.16973885385,
+          "RUDY_top5pct": 55716.75751598022,
+          "RUDY_mean": 12581.851725561759
+        }
+      },
+      "revision4": {
+        "stage_diagnostics": {
+          "gp_iters": 338,
+          "gp_overflow": 0.059888,
+          "gp_lambda": 0.0004936075731781962,
+          "ref_iters": 25,
+          "ref_overflow": 0.05167,
+          "fillers_evicted": 4196,
+          "hpwl_gp": {
+            "total": 27001799.881063834,
+            "std_only": 17896649.83906412,
+            "mixed": 4457229.338424578,
+            "mac_only_or_term": 4647920.703575134
+          },
+          "hpwl_macro_lg": {
+            "total": 27078383.91434802,
+            "std_only": 17896649.83906412,
+            "mixed": 4523552.83022584,
+            "mac_only_or_term": 4658181.24505806
+          },
+          "hpwl_refinement": {
+            "total": 27641540.895894065,
+            "std_only": 18439670.47611606,
+            "mixed": 4543689.174719945,
+            "mac_only_or_term": 4658181.24505806
+          },
+          "hpwl_final": {
+            "total": 30257080.973557726,
+            "std_only": 20647890.94249618,
+            "mixed": 4951008.786003485,
+            "mac_only_or_term": 4658181.24505806
+          },
+          "macro_disp": {
+            "mean": 20.173,
+            "p95": 72.352,
+            "p99": 203.065,
+            "max": 730.668
+          },
+          "std_ref_disp": {
+            "mean": 53.874,
+            "p95": 147.17,
+            "p99": 274.564,
+            "max": 1511.09
+          },
+          "std_abacus_disp": {
+            "mean": 52.134,
+            "p95": 169.493,
+            "p99": 360.64,
+            "max": 825.263
+          },
+          "std_total_disp": {
+            "mean": 78.467,
+            "p95": 240.086,
+            "p99": 472.297,
+            "max": 1506.187
+          }
+        },
+        "lg_metrics": {
+          "HPWL": 30257080.973557726,
+          "OctATG_WL": 25541100.826077677,
+          "ATG16_Euclid_WL": 24363605.934475906,
+          "RSMT": 32894005.476073086,
+          "OctMST": 28478097.330149375,
+          "EuclidMST": 27097501.11378025,
+          "HighDeg_RSMT": 16265087.611893877,
+          "HighDeg_OctMST": 14362179.531732501,
+          "RUDY_peak": 79081.28383091372,
+          "RUDY_top1pct": 70025.18351509862,
+          "RUDY_top5pct": 58787.06401125305,
+          "RUDY_mean": 12834.300568987717
+        }
+      }
+    }
+  }
+}

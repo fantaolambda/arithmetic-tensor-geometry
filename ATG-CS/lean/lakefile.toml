@@ -1,0 +1,6 @@
+name = "atgcs"
+version = "0.1.0"
+defaultTargets = ["ATGCS"]
+
+[[lean_lib]]
+name = "ATGCS"

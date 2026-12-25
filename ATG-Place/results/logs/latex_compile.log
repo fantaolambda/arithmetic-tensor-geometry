@@ -1,0 +1,151 @@
+﻿=== dac_main.tex ===
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./dac_main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+)
+** ATTENTION: Overriding command lockouts (line 2).
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./dac_main.aux)
+-- Lines per column: 56 (exact).
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (./dac_main.out) (./dac_main.out) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+Underfull \hbox (badness 10000) in paragraph at lines 53--55
+[]\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---Analytical place-ment, convex-hull half-
+
+Underfull \hbox (badness 6559) in paragraph at lines 53--55
+\OT1/ptm/b/n/9 perimeter, oc-ti-lin-ear rout-ing, rout-ing con-ges-tion, for-mal
+
+Underfull \hbox (badness 1389) in paragraph at lines 60--61
+\OT1/ptm/m/n/10 sur-ro-gate in mod-ern elec-tro-static an-a-lyt-i-cal plac-ers such
+
+Underfull \vbox (badness 4543) has occurred while \output is active [1{c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2]
+Underfull \hbox (badness 10000) in paragraph at lines 167--168
+\OT1/pcr/m/n/10 deterministic_algorithms(True) \OT1/ptm/m/n/10 with
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--168
+\OT1/pcr/m/n/10 CUBLAS_WORKSPACE_CONFIG=:4096:8
+
+Underfull \hbox (badness 1436) in paragraph at lines 167--168
+\OT1/ptm/m/n/10 elim-i-nates floating-point atomic scat-ter drift. Three
+
+Underfull \vbox (badness 10000) has occurred while \output is active [3 <../figures/fig1_crofton_theory_and_anisotropy.pdf>]
+Underfull \hbox (badness 5374) in paragraph at lines 186--187
+\OT1/ptm/m/n/10 (e.g., $\OT1/cmr/m/n/10 51\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 71$ \OT1/ptm/m/n/10 per di-rec-tion on \OT1/pcr/m/n/10 ibm18\OT1/ptm/m/n/10 ), swept at
+
+Underfull \hbox (badness 2073) in paragraph at lines 254--255
+\OT1/ptm/m/n/10 than ATG-8 (e.g., OctMST $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 75%$ \OT1/ptm/m/n/10 vs. $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 04%$\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 1436) in paragraph at lines 254--255
+\OT1/ptm/m/n/10 B ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 04%$\OT1/ptm/m/n/10 , $\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 4\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 57\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 39]$\OT1/ptm/m/n/10 ), and Oct-C ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 68%$\OT1/ptm/m/n/10 ,
+[4]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [5 <../figures/fig2_ibm_wl_and_congestion.pdf>]
+Underfull \hbox (badness 2735) in paragraph at lines 292--294
+[]\OT1/ptm/b/n/10 Angular Ab-la-tion and Bound-ary Per-tur-ba-tion. \OT1/ptm/m/n/10 In
+
+Underfull \hbox (badness 4582) in paragraph at lines 292--294
+\OT1/ptm/m/n/10 the seed-42 an-gu-lar sweep ($\OML/cmm/m/it/10 K \OMS/cmsy/m/n/10 2 f\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 8\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 16\OMS/cmsy/m/n/10 g$\OT1/ptm/m/n/10 ), le-
+
+Underfull \hbox (badness 2818) in paragraph at lines 292--294
+\OT1/ptm/m/n/10 on \OT1/pcr/m/n/10 ibm01\OT1/ptm/m/n/10 , $\OT1/cmr/m/n/10 (6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 843\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 634\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 758\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 665)$ \OT1/ptm/m/n/10 on \OT1/pcr/m/n/10 ibm04\OT1/ptm/m/n/10 , and
+
+Underfull \hbox (badness 1776) in paragraph at lines 305--306
+[]\OT1/ptm/m/n/10 On 20,000 syn-thetic non-de-gen-er-ate 3D nets ($[] \OMS/cmsy/m/n/10 2
+[6 <../figures/fig3_rudy_heatmaps_and_convergence.pdf>]
+Underfull \vbox (badness 2717) has occurred while \output is active [7 <../figures/fig5_gpu_edges.pdf> <../figures/fig4_3d_chiplet_placement.pdf>]
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[8] (./dac_main.aux) )
+(see the transcript file for additional information)<c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on dac_main.pdf (8 pages, 761528 bytes).
+Transcript written on dac_main.log.
+
+=== dac_submission.tex ===
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./dac_submission.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+)
+** ATTENTION: Overriding command lockouts (line 2).
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./dac_submission.aux)
+-- Lines per column: 56 (exact).
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (./dac_submission.out) (./dac_submission.out) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd)
+Underfull \hbox (badness 7851) in paragraph at lines 44--46
+[]\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---Analytical place-ment, oc-ti-lin-ear rout-ing,
+
+Underfull \hbox (badness 2245) in paragraph at lines 44--46
+\OT1/ptm/b/n/9 Crofton half-perimeter, con-ges-tion, for-mal ver-i-fi-ca-tion, 3D
+(c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd) [1{c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 101--103
+\OT1/pcr/m/n/10 torch.use_deterministic_algorithms(True)
+
+Underfull \hbox (badness 10000) in paragraph at lines 101--103
+\OT1/ptm/m/n/10 with \OT1/pcr/m/n/10 CUBLAS_WORKSPACE_CONFIG=:4096:8 \OT1/ptm/m/n/10 yields
+
+Underfull \hbox (badness 5161) in paragraph at lines 101--103
+\OT1/ptm/m/n/10 full GP state $\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 u[]; u[]; ^^U; []; []\OT1/cmr/m/n/10 )$ \OT1/ptm/m/n/10 in-clud-ing fillers
+
+Underfull \hbox (badness 2229) in paragraph at lines 101--103
+\OT1/ptm/m/n/10 boxes be-fore up to 60 it-er-a-tions of fixed-macro GPU
+
+Underfull \vbox (badness 10000) has occurred while \output is active [2 <../figures/fig1_crofton_theory_and_anisotropy.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 182--183
+[]\OT1/ptm/m/n/10 On 20,000 syn-thetic non-de-gen-er-ate 3D nets,
+
+Underfull \hbox (badness 2951) in paragraph at lines 182--183
+\OML/cmm/m/it/10 W[]=H[] \OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 47141\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 66537]$ \OT1/ptm/m/n/10 with zero vi-o-la-tions of
+
+Underfull \hbox (badness 2772) in paragraph at lines 182--183
+\OT1/ptm/m/n/10 chiplet bench-marks (\OT1/pcr/m/n/10 AI-Acc-32-2T\OT1/ptm/m/n/10 , \OT1/pcr/m/n/10 AI-Acc-64-4T\OT1/ptm/m/n/10 ,
+[3 <../figures/fig2_ibm_wl_and_congestion.pdf>] [4 <../figures/fig5_gpu_edges.pdf>] [5 <../figures/fig3_rudy_heatmaps_and_convergence.pdf> <../figures/fig4_3d_chiplet_placement.pdf>]
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[6] (./dac_submission.aux) )
+(see the transcript file for additional information)<c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Administrator/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on dac_submission.pdf (6 pages, 734670 bytes).
+Transcript written on dac_submission.log.

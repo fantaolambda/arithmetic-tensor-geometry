@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black,
+  pdftitle={Arithmetic Tensor Geometry for Quantized and Modular Tensor Computation}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cH}{\mathcal{H}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\HPWL}{HPWL}
+\DeclareMathOperator{\Perim}{Perim}
+
+\title{\bfseries Arithmetic Tensor Geometry for Quantized \& Modular Tensor Computation:\\
+Sharp Lower Bounds, Multipartite Obstructions, and Lean~4 Core Verification}
+
+\author{ATG-CS Research Artifact\\
+\small Selected proofs in Lean 4 and experiments in Python}
+\date{December 24, 2026}
+
+\emergencystretch=4em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how much rank a quantized linear operator must retain when its output is subject to an integral modular correction and a norm-bounded residual. Motivated by OpenAI's \emph{Arithmetic Tensor Geometry} (ATG), we extend the minor-divisibility rank argument to arbitrary real targets, arbitrary positive integer denominators $D$, and arbitrary integer moduli $M \ge 2$ without any coprimality assumption. An explicit block wrap-around construction attains the resulting integer lower bound for its corrected matrix, with realized rank $\lceil r/\lceil r/R\rceil\rceil$ that can lie strictly below the prescribed rank budget $R$ (as witnessed by $(r,R)=(6,4)$). For three-party tensors, we exhibit equal bipartite flattening ranks ($d$) with contrasting multi-wire structure, prove the exact minimum relative Frobenius error $\sqrt{\max(d-3,0)/d}$ of any un-corrected three-slice approximation via commuting orthogonal projections (Proposition~\ref{prop:three-slice}), and distinguish fixed versus exponentially growing ($m=3^n$) summand budgets under explicit planar spectral hypotheses. Applications establish tight planar wirelength bounds ($\frac{1}{\sqrt{2}}\HPWL \le \Delta_{\mathrm{ATG}} \le \HPWL$) and exact Goursat block-identity flattenings for finite abelian subgroup indicator codes. All core algebraic theorems are backed by 29 audited Lean~4.37.1 declarations (\texttt{Init} only, zero \texttt{sorry}, zero custom axioms), 14 auxiliary Z3 SMT checks, and four reproducible computational experiments; analytic bridges and external spectral hypotheses are separated explicitly from machine-checked statements.
+\end{abstract}
+
+\section{Introduction}
+
+In late 2026, OpenAI released two mathematical preprints~\cite{OAI:Euclidean2026,OAI:ATG2026}: first establishing a Euclidean and $\operatorname{CAT}(0)$ geometry inside Volker Strassen's asymptotic spectrum of tensors~\cite{Strassen1988}, and subsequently introducing \emph{Arithmetic Tensor Geometry} (ATG)~\cite{OAI:ATG2026}. In ATG, tensor factors are placed at points $S \subset \R^2$, sharing an index among a subset $I \subseteq S$ incurs a geometric price equal to half the perimeter $\Delta(I) = \frac{1}{2}\Perim(\conv(I))$ times $\log_2 d$, and a dyadic approximation of a product of shared indices $Y = Z + G + L$ obeying simultaneous Euclidean error ($\|L\|_F \le \epsilon\|Y\|_F$) and binary modular error ($G \in 2^q\Z$) is lower-bounded in wire capacity.
+
+Although OpenAI deployed ATG primarily toward classical number theory, its two-error decomposition $T = Z + G + E$ provides a clean \emph{structural abstraction} for quantized and modular computation. Table~\ref{tab:semantics} records this abstraction dictionary while making explicit its modeling boundary: $Z \in D^{-1}\Z$ denotes the \emph{lifted pre-modulus} low-rank operator (prior to modular reduction), and intermediate hardware accumulator rounding or carry scheduling is abstracted into the aggregate norm residual $E$ rather than modeled as bit-exact RTL semantics or cryptographic scheme security.
+
+\begin{table}[t]
+\centering
+\caption{Structural Abstraction Mapping Arithmetic Tensor Geometry (ATG) to Computer Science. The low-rank object $Z$ is the lifted pre-modulus operator; intermediate accumulator rounding is abstracted into $E$.}
+\label{tab:semantics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.9cm} @{}}
+\toprule
+\textbf{ATG Primitive} & \textbf{Fixed-Point Hardware ($Q_{q.b}$ / \texttt{INT})} & \textbf{Composite Modular / RNS Rings} & \textbf{VLSI \& Distributed Tensor Networks} \\
+\midrule
+Target tensor $T$ & Ideal real/integer operator (MatMul, Attention, DCT) & Ideal integer/real linear or multilinear map & Multi-party broadcast / Abelian code $T_C$ \\
+Lifted approx.\ $Z \in D^{-1}\Z$ & Pre-modulus low-rank scaled weights ($b = \log_2 D$) & Rescaled lifted operator (denominator $D$) & Sum of $m$ wire-bounded sub-tensors \\
+Congruence term $G \in M\Z$ & Two's-complement wrap-around $\bmod\, 2^q$ & Composite RNS ring modulus $M = \prod_\ell p_\ell$ & Exact ring-modular wrap term \\
+Norm residual $E$ ($\|E\|_F \le \epsilon\|T\|_F$) & Aggregate coefficient quantization + truncation noise & Bounded rescaling / modular approximation residual & Approximate tensor-network truncation \\
+Geometric cost $\Delta(I)$ & Rotation-invariant Euclidean convex-hull perimeter & Cross-node communication cost & $\sqrt{2}$-equivalent to classical VLSI $\HPWL(I)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contributions and Verification Discipline.}
+To align formal statements, pen-and-paper bridges, and empirical claims strictly, our contributions proceed in six stages: (1)~general-modulus spectral-modular rank lower bounds without coprimality (Theorem~\ref{thm:general-rank}); (2)~an explicit wrap-around block construction and exact integer realized-rank characterization (Theorem~\ref{thm:collapse}); (3)~the exact un-corrected three-slice approximation floor $\sqrt{\max(d-3,0)/d}$ (Proposition~\ref{prop:three-slice}); (4)~conditional finite-$n$ wire bounds separating fixed-$m$ and $m=3^n$ regimes (Theorem~\ref{thm:multipartite}); (5)~tight planar wirelength comparisons and Goursat block-identity subgroup codes (Theorems~\ref{thm:vlsi}--\ref{thm:abelian}); and (6)~machine-checked core verification paired with reproducible experiments:
+\begin{itemize}
+  \item \textbf{Machine-checked core lemmas (Lean~4.37.1, \texttt{Init} only):} Every core integer-algebraic divisibility identity, explicit block construction, budget-vs-realized-rank witness, cut-rank minor determinant, perimeter comparison from boundary variations, and conditional scalar wire-bound deduction is verified with zero \texttt{sorry} and zero custom axioms (29 audited root declarations), alongside 14 auxiliary Z3 SMT checks of selected formulas.
+  \item \textbf{Explicit separation of pen-and-paper bridges and external interfaces:} Real SVD/kernel-intersection bounds, integer-basis extraction from $\rank(DZ)$, convex-hull perimeter variation extraction, commuting-projection error bounds, and connections to OpenAI's ATG Theorem~1.1~\cite{OAI:ATG2026} (encapsulated in Lean's \texttt{PlanarATGData} structure) are explicitly identified in Table~\ref{tab:formal} rather than conflated with kernel-checked statements.
+  \item \textbf{Empirical audits:} We publish exact arbitrary-precision integer rank witnesses across 63 gadgets, finite-$n$ regime evaluations, all 57 placement records with full 171-stage solver telemetry, and an exhaustive enumeration of all 406 labelled nontrivial code cuts.
+\end{itemize}
+
+\section{General-Modulus Spectral-Modular Rank Lower Bound}
+\label{sec:thm1}
+
+OpenAI's ATG Theorem~2.1~\cite{OAI:ATG2026} bounds the flattening rank of $Z \in 2^{-b}\Z$ when $Y = Z + G + E$ is a product of shared indices and $G \in 2^q\Z$. Practical computer systems---including composite residue-number systems ($M = \prod_\ell p_\ell$), non-binary fixed-point quantization, and real neural/Fourier operators---require dropping three restrictions simultaneously: (i) $M$ need not be a power of two nor coprime to $D$; (ii) $A$ can be an \emph{arbitrary real matrix}; and (iii) both Frobenius and spectral error norms must be supported.
+
+\begin{theorem}[General-Modulus Minor Divisibility \& Spectral-Modular Rank Bound]
+\label{thm:general-rank}
+Let $A \in \R^{m \times n}$ be any real matrix, and suppose $A = Z + G + E$ where $Z \in D^{-1}\Z^{m \times n}$ has rank $R$ ($D \in \Z_{\ge 1}$), $G \in M\Z^{m \times n}$ ($M \in \Z_{\ge 2}$), and $E \in \R^{m \times n}$. Set $B = Z + G = A - E$ and $s = \rank(B)$.
+\begin{enumerate}
+  \item \emph{(Effective-Rank Stability.)} For any singular-value threshold $\tau > 0$, let $r_\tau(A) = \#\{i : \sigma_i(A) \ge \tau\}$. Then
+  \[
+    s \ge r_\tau(A) - \frac{\|E\|_F^2}{\tau^2}, \qquad\text{and}\qquad \|E\|_2 < \tau \implies s \ge r_\tau(A).
+  \]
+  \item \emph{(Exact Minor Divisibility.)} For every $s \times s$ submatrix $B_{I,J}$ with $R \le s$, there exist integer factors $P \in \Z^{s \times R}$ and $Q \in \Z^{R \times s}$ such that $B_{\mathrm{scaled}} = D B_{I,J} = P Q + (DM)G_{I,J}^{\mathrm{quot}} \in \Z^{s\times s}$, and
+  \[
+    (DM)^{s - R} \;\Big|\; \det(B_{\mathrm{scaled}}) \quad\text{in }\Z,
+    \qquad\text{equivalently}\qquad
+    M^{s - R} \;\Big|\; D^R \det(B_{I,J}).
+  \]
+  \item \emph{(Spectral-Modular Rank Lower Bound.)} If $s \ge 1$ and $B_{I,J}$ is a nonzero $s \times s$ minor with $U>0$ satisfying $|\det(B_{I,J})| \le U^s$ (for instance $U = \min\bigl(\|A\|_2 + \|E\|_2,\; (\|A_{I,J}\|_F + \|E_{I,J}\|_F)/\sqrt{s}\bigr)$), then
+  \begin{equation}
+  \label{eq:thm1-rank}
+    R \;\ge\; s \cdot \min\!\left(1,\; \frac{\log_2(M / U)}{\log_2(M D)}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1) (pen-and-paper spectral bridge; the integer vector-energy core is checked in \texttt{ATGCS.DivisibilityBound}), let $V_\tau$ be the $r_\tau(A)$-dimensional top right singular subspace of $A$ and $W = V_\tau \cap \ker(B)$. On $W$, $Ex = Ax$, hence $\|Ex\|_2 \ge \tau\|x\|_2$. Taking an orthonormal basis $u_1,\dots,u_d$ of $W$ yields $\|E\|_F^2 \ge \sum_{t=1}^d \|Eu_t\|_2^2 \ge d\tau^2$, while $\|E\|_2 < \tau$ forces $d = 0$; rank-nullity on $B|_{V_\tau}$ gives $s \ge r_\tau(A) - d$.
+
+For~(2), first (pen-and-paper $\Z$-basis extraction) the columns of $D Z_{I,J} \in \Z^{s \times s}$ generate a subgroup of the free abelian group $\Z^s$ of rank $R' \le R$; hence this subgroup is free abelian of rank $R' \le R$. Choosing a $\Z$-basis (padded with zero columns to size $R$) as $P \in \Z^{s \times R}$ and writing each column of $D Z_{I,J}$ in that basis gives $Q \in \Z^{R \times s}$ with $D Z_{I,J} = PQ$. Given integral $P, Q$, our Lean~4 proof works directly over $\Z$: expanding $\det(PQ + (DM)G_{\mathrm{quot}}) = \sum_{K \subseteq [s]} \det(\mathrm{mix}_K(PQ, (DM)G_{\mathrm{quot}}))$ by row multilinearity, every mask $K$ with $|K| > R$ selects more than $R$ rows from $PQ$, and the Pigeonhole Principle forces vanishing of the Levi-Civita Leibniz determinant (\texttt{det\_eq\_zero\_of\_rank\_rows\_gt}). Every surviving mask has $|K| \le R$ and therefore at least $s - R$ rows scaled by $DM$, yielding $(DM)^{s-R} \mid \det(B_{\mathrm{scaled}})$ (\texttt{general\_modulus\_minor\_divisibility}).
+
+For~(3), if $R \ge s$ then \eqref{eq:thm1-rank} holds trivially. If $R < s$, $\det(B_{\mathrm{scaled}}) \ne 0$ implies $(DM)^{s-R} \le |\det(B_{\mathrm{scaled}})| \le (DU)^s$. Multiplying by $(DM)^R$ and canceling $D^s > 0$ yields $M^s \le (MD)^R U^s$ (checked for integer $U$ in \texttt{spectral\_modular\_rank\_lower\_bound}); taking $\log_2$ over $\R$ gives \eqref{eq:thm1-rank}. By Hadamard's inequality and AM--GM, $|\det(B_{I,J})|^{1/s} \le \|B_{I,J}\|_F/\sqrt{s} \le (\|A_{I,J}\|_F + \|E_{I,J}\|_F)/\sqrt{s}$ and also $|\det(B_{I,J})|^{1/s} \le \|B_{I,J}\|_2 \le \|A\|_2 + \|E\|_2$.
+\end{proof}
+
+\begin{remark}[Submatrix Frobenius Normalization for $A = I_r$]
+\label{rem:submatrix-u}
+When $A = I_r$, $D = 2^b$, $M = 2^q$, $\tau = 1$, and $\|E\|_F \le \epsilon\sqrt{r}$ ($\epsilon < 1$), part~(1) gives $s \ge (1-\epsilon^2)r$. On any $s \times s$ submatrix $(I,J)$, $\|I_r[I,J]\|_F \le \sqrt{s}$ (at most $s$ diagonal ones) and $\|E[I,J]\|_F \le \|E\|_F \le \epsilon\sqrt{r}$, so dividing by $\sqrt{s}$ yields
+\[
+  U \;=\; \frac{\|I_r[I,J]\|_F + \|E[I,J]\|_F}{\sqrt{s}} \;\le\; 1 + \epsilon\sqrt{\frac{r}{s}} \;\le\; 1 + \frac{\epsilon}{\sqrt{1-\epsilon^2}},
+\]
+recovering OpenAI's ATG Theorem~2.1~\cite{OAI:ATG2026} cleanly without substituting full-matrix norms into the submatrix bound. Note also the $\min(1,\cdot)$ safeguard in~\eqref{eq:thm1-rank} when $U < 1$.
+\end{remark}
+
+\section{Wrap-Around Rank Collapse and Subfamily Sharpness}
+\label{sec:thm2}
+
+A natural question left open by OpenAI's ATG Theorem~2.1 is whether the precision-degradation factor $\frac{\log M}{\log(MD)}$ is an artifact of the determinant proof or an achievable algebraic tradeoff. We construct an explicit block rank-collapse family and characterize both its divisible sharp subfamily and its exact non-divisible integer rank.
+
+\begin{theorem}[Constructive Wrap-Around Rank Collapse \& Subfamily Tightness]
+\label{thm:collapse}
+For every target dimension $r \ge 1$, rank budget $R \in \{1,\dots,r\}$, block size $k = \lceil r/R \rceil$, and arbitrary integer modulus $M \ge 2$, set $D = M^{k-1}$. Partition $\{0,\dots,r-1\}$ into contiguous blocks of size $k$ (with the final block of size at most $k$), writing $b(i) = \lfloor i/k \rfloor$ and $o(i) = i \bmod k$. Define $Z = D^{-1}PQ \in D^{-1}\Z^{r\times r}$ with
+\[
+  P_{i,t} = \mathbf{1}[t = b(i)]\, M^{k - 1 - o(i)}, \qquad
+  Q_{t,j} = \mathbf{1}[t = b(j)]\, M^{o(j)},
+\]
+so $Z_{i,j} = M^{o(j)-o(i)}$ when $b(i)=b(j)$ and $0$ otherwise; define $G_{i,j} = -M^{o(j)-o(i)} \in M\Z$ whenever $b(i)=b(j)$ and $o(j) > o(i)$ (and $0$ otherwise); and let $E = I_r - Z - G$. Then:
+\begin{enumerate}
+  \item $Z \in D^{-1}\Z^{r\times r}$ has exact rank $R_{\mathrm{actual}} = \lceil r/k \rceil \le R$ (the number of non-empty blocks), $G \in M\Z^{r\times r}$, and $I_r = Z + G + E$ holds identically (\texttt{collapse\_exact\_decomposition}).
+  \item The residual $E$ is strictly lower-triangular within each block, and its exact relative Frobenius error satisfies (\texttt{collapse\_frobenius\_error\_bound}):
+  \begin{equation}
+  \label{eq:thm2-err}
+    \epsilon^2 \;=\; \frac{\|E\|_F^2}{\|I_r\|_F^2} \;<\; \frac{1}{M^2 - 1}.
+  \end{equation}
+  \item \emph{(Exact Integer Tightness for Constructed $B = Z + G$.)} Because $B = Z + G = I_r - E$ is unit-lower-triangular, $s = r$ and $\det(B) = 1$, allowing $U = 1$ in Theorem~\ref{thm:general-rank}(3). Since $\log_2(M)/\log_2(MD) = 1/k$, Theorem~\ref{thm:general-rank} gives $\rank(Z) \ge \lceil r/k \rceil = R_{\mathrm{actual}}$, matching the constructed rank \emph{exactly as an integer} for this specific $B$ (this certifies exact tightness on the constructed $B$, not optimality over all admissible errors $E$).
+  \item \emph{(Budget versus realized rank.)} If $k\mid r$, then $R_{\rm actual}/r=1/k$. If $r=Rk$, we additionally have $R_{\rm actual}=R$ and $(MD)^R=M^r$. For fixed $r=Rk$ the ratio of $R$ to the general Frobenius lower bound tends to one as $M\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+Use $0\le t<R$ in $P,Q$. There are $u=1+\lfloor(r-1)/k\rfloor$ nonempty blocks, with $(u-1)k<r\le uk$. Since $r\le Rk$, $u\le R$. The nonzero blocks of $Z$ are outer products with disjoint row and column supports. Restricting to the first row and column of each gives $I_u$, hence the rank is exactly $u$. Upper entries of each block are positive multiples of $M$ and cancel against $G$. Lower entries at distance $h$ have residual $-M^{-h}$. A block of length $\ell$ contributes
+\[
+  \sum_{h=1}^{\ell-1}(\ell-h)M^{-2h}<\ell\sum_{h=1}^{\infty} M^{-2h}=\ell/(M^2-1).
+\]
+Summing and dividing by $r$ proves the error claim. Unit triangularity gives the determinant claim and the bound at $U=1$. For the general error-only comparison set
+\[
+ L_F=r(1-\epsilon^2)\frac{\log_2 M-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{k\log_2 M}.
+\]
+For sufficiently large $M$ this follows from Remark~\ref{rem:submatrix-u} and monotonicity in the nonnegative factors. Since $\epsilon=O(M^{-1})$, $L_F/(r/k)=1-O(M^{-1}/\log M+M^{-2})$. This proves the limit when $r=Rk$. The two integer statements follow from the defining inequalities for $u$.
+\end{proof}
+\begin{remark}
+For $(r,R)=(6,4)$ we have $k=2$, $u=3$, yet $Rk=8$. Thus $k\mid r$ alone does not imply that the budget is used up. For $(5,4)$ one obtains the same $k,u$ but $u/r=3/5>1/k$.
+\end{remark}
+\paragraph{Algebraic Interpretation.}
+Theorem~\ref{thm:collapse} identifies a clean precision-versus-modulus rank-compression regime for lifted pre-modulus operators: when fractional scale $D = M^{k-1}$ spans $(k-1)$ modulus widths, a lifted rank-$R_{\mathrm{actual}}$ matrix $Z$ plus modular wrap-around $G \in M\Z^{r\times r}$ approximates $I_r$ to relative Frobenius error $< (M^2-1)^{-1/2}$. Conversely, Theorem~\ref{thm:general-rank} proves that no lifted operator at $(D, M, \epsilon)$ can beat the lower bound~\eqref{eq:thm1-rank}.
+
+\section{Multipartite Obstructions Beyond All Matrix Cuts}
+\label{sec:thm3}
+
+Theorem~\ref{thm:general-rank} operates on bipartite cuts (matrix flattenings). To study multipartite distributed computation beyond all matrix cuts, we compare the 3-way GHZ/Copy tensor $Y_d = \sum_{i=0}^{d-1} e_i \otimes e_i \otimes e_i$ against the Little Coppersmith--Winograd tensor~\cite{CW1990}:
+\[
+  U_d = \sum_{j=1}^{d-1}\bigl(e_0 \otimes e_j \otimes e_j + e_j \otimes e_0 \otimes e_j + e_j \otimes e_j \otimes e_0\bigr).
+\]
+
+\paragraph{Parameters, Allowed Decompositions, and ATG Interface Hypotheses.}
+Let $Y$ be a product of shared indices and $b\ge0,q\ge1$ be integers. Consider $n$-fold tensor powers placed on a planar vertex set $S \subset \R^2$ with diameter $\diam(S)$ and normalized convex-hull half-perimeter $\Delta(S) = \frac{1}{2}\Perim(\conv(S))$. Let $D_Y$ denote the ambient per-copy tensor entry count ($D_Y = d^3$ for 3-way $d$-dimensional tensors). An \emph{$m$-summand quantized modular wire-network approximation} writes $Y^{\otimes n} = Z_n + G_n + L_n$ where $Z_n = \sum_{j=1}^m Z_{n,j} \in 2^{-b}\Z$, each summand $Z_{n,j}$ is obtained via local linear restrictions of a wire product on $S$ of total geometric wire capacity $C_j$, $G_n \in 2^q\Z$, and $L_n$ satisfies relative Frobenius error $\epsilon_n = \|L_n\|_F / \|Y\|_F^n$. Following OpenAI's ATG Theorem~1.1~\cite{OAI:ATG2026}, set the Euclidean error slack $\alpha = \log_2(1 + 3\epsilon_n)$ (take $\epsilon_n$ constant so $\alpha$ is constant, or $\epsilon_n \to 0$ so $\alpha \to 0$), the precision-to-modulus ratio $\beta = b/(b+q)$, and combined slack $t=t_n = \alpha + \beta < 1$. Our Lean structure \texttt{PlanarATGData} encapsulates two explicit hypotheses:
+\begin{itemize}
+  \item \texttt{h\_two\_error}: $(1 - t)\bigl(n\,w(Y) - P(Z_n)\bigr) \le t\,\diam(S)\,n\log_2 D_Y + \Delta(S)\log_2 3$, imported from ATG's planar two-error bound~\cite{OAI:ATG2026};
+  \item \texttt{h\_direct\_sum}: $P(Z_n) \le \max_{1\le j\le m} C_j + \Delta(S)\log_2 m$, imported from sub-logarithmic direct-sum monotonicity and restriction monotonicity of the planar ATG functional $P$ over $m$ summands.
+\end{itemize}
+
+\begin{theorem}[Cut-Rank Blindness and Conditional Finite-$n$ Wire Lower Bound]
+\label{thm:multipartite}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Unconditional Cut-Rank Blindness; \texttt{cut\_rank\_\allowbreak blindness\_ghz\_\allowbreak vs\_cw}.)} For every $d \ge 2$, all three bipartite flattenings of both $Y_d$ and $U_d$ contain explicit $d \times d$ identity submatrices ($\det = 1$), so every cut rank of $U_d$ equals $d = \rank_{\mathrm{cut}}(Y_d)$. Yet $U_d$ decomposes identically as a sum of $3$ single-edge pairwise wires of bond dimension $d-1$ (wire cost $\log_2(d-1) < \log_2 d$ per summand).
+  \item \emph{(Conditional Finite-$n$ Quantized-Modular Wire Bound; \texttt{atg\_\allowbreak finite\_\allowbreak n\_\allowbreak wire\_\allowbreak lower\_\allowbreak bound}.)} Under \texttt{Planar\allowbreak ATGData} (\texttt{h\_\allowbreak two\_\allowbreak error} and \texttt{h\_\allowbreak direct\_\allowbreak sum}) with $t = \alpha + \beta < 1$, any $m$-summand quantized modular wire-network approximation $Y^{\otimes n} = Z_n + G_n + L_n$ satisfies
+  \begin{equation}
+  \label{eq:thm3-wire}
+    \max_{1 \le j \le m} C_j \;\ge\; n\,w(Y) - \frac{t\,\diam(S)\,n\log_2 D_Y + \Delta(S)\log_2 3}{1 - t} - \Delta(S)\log_2 m.
+  \end{equation}
+  On the unit equilateral triangle ($\Delta(S) = 3/2, \diam(S) = 1$) for $Y = Y_d$ ($w(Y_d) = \frac{3}{2}\log_2 d$, $D_Y = d^3$), dividing~\eqref{eq:thm3-wire} by $n\log_2 d$ gives the exact per-copy lower bound
+  \begin{equation}
+  \label{eq:thm3-percopy}
+    \frac{\max_{1 \le j \le m} C_j}{n\log_2 d} \;\ge\; \frac{3}{2} - \frac{3t}{1 - t} - \frac{\frac{3\log_2 3}{2(1-t)} + \frac{3\log_2 m}{2}}{n\log_2 d}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the first unfolding use columns $(j,j)$ of $Y_d$ and columns $(1,1),(0,1),\ldots,(0,d-1)$ of $U_d$, in that order. Each selected matrix is $I_d$. Symmetry covers the remaining cuts. Grouping the three terms by the position of $e_0$ yields the three wires. For the conditional part, divide the first interface inequality by $1-t>0$ and substitute the upper bound on $P(Z_n)$ from the second. For a spectral functional whose exponential $2^{H/\Delta(S)}$ is additive on direct sums, the exponential of the cost of a sum is bounded by $m$ times the largest exponential: restrict the separate blocks by adding their respective local components. Taking logarithms and the supremum gives the asserted overhead for this class of functionals. The final specialization uses $w(Y_d)=\Delta(S)\log_2 d$.
+\end{proof}
+\begin{proposition}[Exact three-slice error, without modular correction]
+\label{prop:three-slice}
+Approximate $Y_d$ by a sum of three tensors, one in each of the spaces $u_1\otimes V\otimes V$, $V\otimes u_2\otimes V$, $V\otimes V\otimes u_3$ (each $u_i$ denotes a line in $V=\R^d$). Even with the two-mode factors restricted to rank at most $d-1$, the least relative Frobenius error is $\sqrt{\max(d-3,0)/d}$.
+\end{proposition}
+\begin{proof}
+Let $P_i$ project onto the line in mode $i$ and act identically elsewhere. The commuting orthogonal projections give $Q=\prod_i(I-P_i)$, which annihilates every candidate. In a simultaneous eigenbasis $I-Q\preceq\sum_i P_i$. Since the mode unfoldings have orthonormal rows, $\|P_iY_d\|_F^2=1$. The squared residual is therefore at least $\|QY_d\|_F^2\ge d-3$. Keep $\min(3,d)$ distinct diagonal entries, one in each available slice, using coordinate lines and rank-one matrices; set unused terms to zero. This attains the bound.
+\end{proof}
+\begin{remark}[Fixed-$m$ Conditional Regime vs.\ Equal-Summand-Budget $m = 3^n$ Separation]
+\label{rem:thm3-regimes}
+Equation~\eqref{eq:thm3-percopy} separates two distinct regimes that must not be conflated:
+\begin{enumerate}
+  \item \emph{Fixed-$m$ (or $\log m = o(n)$) conditional lower bound on $Y_d^{\otimes n}$:} For fixed $d$ and $t$, the right-hand side of~\eqref{eq:thm3-percopy} converges as $n \to \infty$ to $\frac{3}{2} - \frac{3t}{1-t}$ (e.g., at $t = 0.10$ the limit is $\frac{7}{6} \approx 1.167$, \emph{not} $3/2$; $t < 1/7$ ensures this limit exceeds $1$, while approaching $3/2$ additionally requires $t \to 0$). The exact finite-$n$ threshold for exceeding the bipartite reference $1.0$ is
+  \[
+    \left(\frac{1}{2} - \frac{3t}{1-t}\right) n\log_2 d \;>\; \frac{3\log_2 3}{2(1-t)} + \frac{3\log_2 m}{2}.
+  \]
+  Note also that the limit of this lower bound does not automatically equal the limit of the true optimal wire cost.
+  \item \emph{Equal-summand-budget comparison against $U_d^{\otimes n}$ ($m = 3^n$):} Expanding $U_d$'s 3-wire sum to the $n$-th tensor power yields $m = 3^n$ summands, each of per-copy wire cost $\log_2(d-1) < \log_2 d$. Substituting $m = 3^n$ into~\eqref{eq:thm3-percopy} deducts $\frac{3\log_2 3}{2\log_2 d}$ per copy:
+  \[
+    \lim_{n\to\infty} \mathrm{LB}_{m=3^n}(d, t) \;=\; \frac{3}{2} - \frac{3t}{1-t} - \frac{3\log_2 3}{2\log_2 d}.
+  \]
+At $d=16,t=0$ the limiting bound is $0.9056$, below even $\log_2(15)/\log_2(16)$. For $0\le t<1/7$ the limiting bound exceeds one precisely when
+\[
+ \log_2 d > \frac{3(1-t)\log_2 3}{1-7t}.
+\]
+At $t=0$ this reduces to $d>27$. Crossing one suffices but is not necessary to beat the explicit comparison cost $\log_2(d-1)/\log_2 d$. A lower bound below that cost is inconclusive. These limits also hold for $t_n\to t<1$; bounded error alone does not ensure convergence.
+\end{enumerate}
+\end{remark}
+
+\section{The ATG--VLSI Equivalence Theorem and Convex Hardware Placement}
+\label{sec:thm4}
+
+For half a century, VLSI physical design and chiplet placement tools have minimized \emph{Half-Perimeter Wirelength} ($\HPWL(I) = (\max_{v\in I} x_v - \min_{v\in I} x_v) + (\max_{v\in I} y_v - \min_{v\in I} y_v)$) as an empirical heuristic for rectilinear Steiner wirelength~\cite{Caldwell2000}. We show that $\HPWL$ is canonically linked to OpenAI's planar ATG cost $\Delta_{\mathrm{ATG}}(I) = \frac{1}{2}\Perim(\conv(I))$ with exact universal distortion constants.
+
+\begin{theorem}[ATG--VLSI Equivalence \& Exact Tightness]
+\label{thm:vlsi}
+For every finite planar net $I \subset \R^2$ with convex hull boundary cycle $P$,
+\begin{equation}
+\label{eq:thm4-hpwl}
+  \frac{1}{\sqrt{2}}\,\HPWL(I) \;\le\; \Delta_{\mathrm{ATG}}(I) \;\le\; \HPWL(I).
+\end{equation}
+Both constants are exact: axis-aligned rectangles $[0,W]\times[0,H]$ achieve $\Delta_{\mathrm{ATG}} = \HPWL$ (\texttt{hpwl\_upper\_\allowbreak tight\_rect}), while $45^\circ$ diagonal segments $(0,0)\leftrightarrow(L,L)$ achieve $\Delta_{\mathrm{ATG}} = \frac{1}{\sqrt{2}}\HPWL$ (\texttt{hpwl\_lower\_\allowbreak tight\_diag}). Furthermore, for any nonnegative net weights $w_\nu \ge 0$, the placement objective $W_{\cH}(x) = \sum_\nu w_\nu \Delta_{\mathrm{ATG}}(x(I_\nu))$ is convex, positively $1$-homogeneous, translation-invariant (\texttt{width\_translation\_\allowbreak invariant}), and rotation-invariant.
+\end{theorem}
+
+\begin{proof}
+For every edge $(dx_i, dy_i)$ of $\conv(I)$, elementary algebra gives
+\[
+  \tfrac{1}{\sqrt{2}}(|dx_i|+|dy_i|) \le \sqrt{dx_i^2 + dy_i^2} \le |dx_i| + |dy_i|
+\]
+(\texttt{edge\_\allowbreak l1\_\allowbreak l2\_\allowbreak equivalence}). By unimodality of the $x$- and $y$-coordinates around the boundary cycle of a planar convex hull (pen-and-paper convex geometry, with the monotone-chain telescoping identities \texttt{monotone\_\allowbreak inc\_\allowbreak variation} and \texttt{monotone\_\allowbreak dec\_\allowbreak variation} verified in Lean~4), the total coordinate variations satisfy $\sum_i |dx_i| = 2W$ and $\sum_i |dy_i| = 2H$ (\texttt{h\_x\_var}, \texttt{h\_y\_var}). Given these two variation identities, Lean~4 verifies~\eqref{eq:thm4-hpwl} unconditionally in \texttt{atg\_\allowbreak vlsi\_\allowbreak hpwl\_\allowbreak equivalence}. By Crofton's formula, $\Delta_{\mathrm{ATG}}(I) = \frac{1}{4}\int_0^{2\pi} \bigl(\max_{v\in I}\langle u_\theta, x_v\rangle - \min_{v\in I}\langle u_\theta, x_v\rangle\bigr)\,d\theta$, which is a nonnegative integral of convex, positively $1$-homogeneous, translation-invariant support-width functionals and is invariant under orthogonal rotations; hence any nonnegative weighted sum ($w_\nu \ge 0$) preserves convexity and these symmetries.
+\end{proof}
+
+\begin{corollary}[Conditional VLSI Quantized-Modular Wirelength Lower Bound]
+\label{cor:vlsi-quant}
+Under \texttt{Planar\allowbreak ATGData} (Lean theorem \texttt{vlsi\_\allowbreak quantized\_\allowbreak modular\_\allowbreak hpwl\_\allowbreak lower\_\allowbreak bound}), any 2D planar realization $P_Z$ of an $m$-summand quantized modular tensor network approximating $Y^{\otimes n}$ (with $n\,w(Y) = \Delta_{\mathrm{ATG}}(P_Y) n_{\mathrm{bits}}$ and $\max_j C_j \le \Delta_{\mathrm{ATG}}(P_Z)$) must satisfy
+\[
+  \HPWL(P_Z) \;\ge\; \frac{1}{\sqrt{2}}\HPWL(P_Y)\,n_{\mathrm{bits}} - \frac{(\alpha+\beta)\diam(S)\,n\log_2 D_Y + \Delta(S)\log_2 3}{1-\alpha-\beta} - \Delta(S)\log_2 m.
+\]
+\end{corollary}
+\begin{proof}
+Use $\HPWL(P_Z)\ge\Delta_{\rm ATG}(P_Z)\ge\max_j C_j$, then apply the conditional wire bound and $\Delta_{\rm ATG}(P_Y)\ge\HPWL(P_Y)/\sqrt2$ with $n_{\rm bits}\ge0$.
+\end{proof}
+
+\section{Abelian Subgroup Codes via Goursat Flattening}
+\label{sec:thm5}
+
+Section~13 of OpenAI's ATG preprint~\cite{OAI:ATG2026} establishes the \emph{Gaussian Cut Formula} for abelian subgroup codes $C \le \prod_{j\in J} A_j$ with $0/1$ indicator tensor $T_C = \sum_{c\in C}\bigotimes_{j\in J} e_{c_j}$. We formalize the exact group-theoretic flattening structure linking these $0/1$ subgroup indicator codes---encompassing binary/linear error-correcting codes (Hamming, Reed--Muller), XOR/parity networks, and abelian modular-addition group codes---directly to Theorem~\ref{thm:general-rank}.
+
+\begin{theorem}[Goursat Block-Identity Flattening \& Cut-Rank Identity]
+\label{thm:abelian}
+Let $C \le G_1 \times G_2$ be any finite abelian subgroup code with $0/1$ indicator flattening matrix $M_C(a,b) = \mathbf{1}[(a,b)\in C]$, projections $\pi_1(C) \le G_1$ and $\pi_2(C) \le G_2$, kernels $K_1 = \{a \in G_1 : (a,0)\in C\}$ and $K_2 = \{b \in G_2 : (0,b)\in C\}$, and coset count $r = |\pi_1(C)/K_1|$. Then:
+\begin{enumerate}
+  \item \emph{(Goursat Row Dichotomy; \texttt{abelian\_code\_\allowbreak goursat\_\allowbreak identical}, \texttt{abelian\_code\_\allowbreak goursat\_\allowbreak disjoint}.)} Two rows $a, a' \in \pi_1(C)$ of $M_C$ are identical if $a - a' \in K_1$, and have disjoint supports if $a - a' \notin K_1$ (rows outside $\pi_1(C)$ are identically zero).
+  \item \emph{(Paired Coset Identity Minor; \texttt{abelian\_code\_\allowbreak coset\_minor\_\allowbreak identity}.)} Selecting $r$ pairwise $K_1$-inequivalent row representatives $a_1,\dots,a_r \in \pi_1(C)$ and pairing each $a_i$ with a witness $b_i \in \pi_2(C)$ satisfying $(a_i, b_i) \in C$ induces an exact $r \times r$ identity submatrix ($\det = 1$), so $M_C \cong J_{|K_1|\times|K_2|} \otimes I_r$ up to permutation and dropping zero rows/columns.
+  \item \emph{(Exact Cardinality Formula; \texttt{codeSize\_eq\_\allowbreak proj1\_mul\_ker2}, \texttt{abelian\_code\_\allowbreak cut\_rank\_\allowbreak identity}.)} $|C| = |\pi_1(C)||K_2| = |\pi_2(C)||K_1|$ and $r\,|C| = |\pi_1(C)||\pi_2(C)|$.
+\end{enumerate}
+Consequently, every nonzero singular value of $M_C$ equals $\sqrt{|K_1||K_2|}$ with multiplicity $r$, and Theorem~\ref{thm:general-rank} yields immediate quantized-modular rank lower bounds on the extracted identity minor of the indicator tensor $T_C$ across every cut.
+\end{theorem}
+\begin{proof}
+For a witness $(a,b)\in C$, row $a$ has support precisely $b+K_2$ by subtraction and addition in $C$. Two active rows meeting in a column have difference in $K_1$; conversely such a difference preserves every entry. Thus the paired representatives give an identity minor, and reordering both coordinates gives $r$ disjoint all-one rectangles of size $|K_1|\times |K_2|$. Counting rows, columns and entries gives $|\pi_i(C)|=r|K_i|$ and $|C|=r|K_1||K_2|$. Each block is the outer product of all-one vectors, hence contributes precisely one singular value, the product of their lengths.
+\end{proof}
+\begin{remark}[Scope Boundary on Unitary DFT Character Tables]
+Theorem~\ref{thm:abelian} applies strictly to $0/1$ indicator tensors $T_C$ of finite abelian subgroup codes (for example, the 4-party modular-addition subgroup code $\{(x,y,x,x+y)\} \le \Z_d^4$ audited in Experiment~4). Unitary discrete Fourier transform (DFT) character tables are complex root-of-unity matrices rather than $0/1$ subgroup indicators; extending Theorem~\ref{thm:general-rank} through a Fourier basis change requires separately verifying that the quantization lattice $D^{-1}\Z$, modular congruence $M\Z$, and error norm are preserved under the change of basis, which we leave to future work.
+\end{remark}
+
+\section{Formal Verification Architecture and Exact Proof Scope}
+\label{sec:formal}
+
+All seven Lean~4 modules in \texttt{lean/ATGCS/} build cleanly via \texttt{lake build ATGCS} using only Lean~4.37.1's core \texttt{Init} (zero Mathlib dependency, zero \texttt{sorry}, zero custom axioms), and \texttt{experiments/z3\_smt\_audit.py} independently verifies 14/14 universal algebraic and symbolic properties via Z3. Importantly, zero \texttt{sorry} and clean \texttt{\#print axioms} checks certify the \emph{formal statements actually written in Lean}, not automatic equivalence to every prose statement in this paper. Table~\ref{tab:formal} explicitly separates what the Lean~4 kernel verifies from the pen-and-paper analytic/geometric steps and external ATG hypotheses.
+
+\begin{table}[t]
+\centering
+\caption{Exact Proof-Coverage Boundary Across Lean~4.37.1 Modules (29 Audited Declarations, 0 \texttt{sorry}, 0 Custom Axioms).}
+\label{tab:formal}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.9cm} >{\raggedright\arraybackslash}p{5.9cm} @{}}
+\toprule
+\textbf{Lean~4 Module} & \textbf{Machine-Checked by Lean~4 Kernel} & \textbf{Pen-and-Paper / External Scope} \\
+\midrule
+\texttt{ATGCS.Basic} \& \texttt{Divisibility\allowbreak Bound} (Thm~\ref{thm:general-rank}) & Multilinear row expansion, pigeonhole rank-vanishing over $\Z$, $(DM)^{s-R}\mid\det(PQ+(DM)G)$ given integral $P,Q$, integer power bound $M^s \le (MD)^R U^s$, integer vector-energy inequality. & Real SVD \& kernel-intersection dimension, orthonormal energy upper bound, free-abelian $\Z$-basis extraction of $P,Q$ from $\rank(DZ)$, real $\log_2$ step. \\
+\texttt{RankCollapse} and \texttt{ExactBlocks} & Scaled decomposition, squared error, block-count inequalities, divisible rank versus budget, $(6,4)$ regression, first-index minor and minimal integral factor width. & Transfer of the minor to real rank, triangular determinant and limit of $R/L_F$. \\
+\texttt{ATGCS.Multi\allowbreak partiteGap} (Thm~\ref{thm:multipartite}) & Exact $d\times d$ identity minors ($\det=1$) on all 3 cuts of $Y_d, U_d$ ($\forall d\ge 2$); exact 3-wire identity for $U_d$; conditional deduction of~\eqref{eq:thm3-wire} and strict separation from \texttt{PlanarATGData} (\texttt{h\_two\_error}, \texttt{h\_direct\_sum}). & External ATG Theorem~1.1~\cite{OAI:ATG2026} (\texttt{h\_two\_error}) and sub-logarithmic direct-sum monotonicity (\texttt{h\_direct\_sum}); fixed-$m$ vs.\ equal-budget $m=3^n$ asymptotic regime analysis. \\
+\texttt{ATGCS.VLSI\allowbreak HPWL} (Thm~\ref{thm:vlsi}, Cor~\ref{cor:vlsi-quant}) & Edge-wise $\ell_1/\ell_2$ equivalence, monotone chain variation telescoping, perimeter double bound~\eqref{eq:thm4-hpwl} given \texttt{h\_x\_var} \& \texttt{h\_y\_var}, rectangle/diagonal witnesses, translation invariance, conditional Cor~\ref{cor:vlsi-quant}. & Extraction of \texttt{h\_x\_var}, \texttt{h\_y\_var} from the convex hull of an arbitrary planar point set; Crofton integral representation, rotation invariance, and convexity for $w_\nu \ge 0$. \\
+\texttt{ATGCS.Abelian\allowbreak Codes} (Thm~\ref{thm:abelian}) & Goursat row dichotomy, paired coset $r\times r$ identity minor ($\det=1$), exact cardinality identities $|C|=|\pi_1||K_2|=|\pi_2||K_1|$ and $r|C|=|\pi_1||\pi_2|$, parity-code instantiation. & Flat singular-value spectrum $\sqrt{|K_1||K_2|}$ via $M_C \cong J_{|K_1|\times|K_2|} \otimes I_r$ over $\R$ and downstream substitution into Theorem~\ref{thm:general-rank}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Validation}
+\label{sec:experiments}
+
+All experiments are deterministic and reproducible via \texttt{python experiments/run\_all.py}.
+
+\paragraph{Experiment 1: Wrap-Around Rank Collapse (Divisible \& Non-Divisible) and Real Operators.}
+Using arbitrary-precision integer arithmetic, we instantiate \textbf{56 divisible} Theorem~\ref{thm:collapse} gadgets ($r=64$, $R \in \{1,2,4,8,16,32,64\}$, binary $M \in \{2^4,2^8,2^{12},2^{16}\}$, and composite RNS moduli $M \in \{15, 210, 2310, 65520\}$ where $65520 = 2^4\cdot 3^2\cdot 5\cdot 7\cdot 13$) and seven further cases with $r\ne Rk$: $(r,R,M)=(5,4,256),(5,4,65520),\allowbreak(64,5,256),\allowbreak(64,6,2310),\allowbreak(64,10,65520),\allowbreak(65,10,256),(6,4,256)$. For each, we multiply the factors as arbitrary-precision integers, eliminate rows by cross-multiplication and gcd reduction, and inspect the $D I_u$ minor. We compute the residual independently from subdiagonal powers. All 63 cases pass the rank, congruence, triangularity, decomposition, and strict squared-error checks. The general bound below is $L_F$, not the sharper bound obtained by inspecting $B$.
+\begin{itemize}
+  \item Divisible binary $M = 2^{16}, r=64, R=8$: $R_{\mathrm{LB}} = 7.999990$, tightness $R / R_{\mathrm{LB}} = \mathbf{1.000001}$, $\epsilon = 1.427 \times 10^{-5}$.
+  \item Divisible composite RNS $M = 65520, r=64, R=8$: $R_{\mathrm{LB}} = 7.999990$, tightness $= \mathbf{1.000001}$, $\epsilon = 1.428 \times 10^{-5}$ (and $M = 2310$: $R_{\mathrm{LB}} = 7.999580$, tightness $= 1.000052$).
+  \item Non-divisible audit $r=5, R_{\mathrm{budget}}=4, M=65520$: $k=2$, $R_{\mathrm{actual}} = \lceil 5/2\rceil = 3$ (strictly below $R_{\mathrm{budget}}=4$), $L_F = 2.50000$, and exact fixed-$B$ integer bound $R_{\mathrm{LB}}(B, U=1) = 3$.
+  \item Divisible-block-size regression $(r, R_{\mathrm{budget}}, M) = (6, 4, 256)$: $k = 2 \mid 6$, $D = 256$, yet $R_{\mathrm{actual}} = 3 < R_{\mathrm{budget}} = 4$ (confirming $k \mid r$ does not force budget exhaustion); the general error-only bound is $L_F = 2.998485$, the fixed-$B$ integer bound is $3$, and the measured relative error $\epsilon = 0.002762$ lies strictly below the theoretical upper bound $(256^2 - 1)^{-1/2} = 0.003906$.
+\end{itemize}
+Figure~\ref{fig:exp1} confirms that the divisible subfamily aligns tightly with $R/r = 1 - \beta$ across binary and composite RNS moduli and plots effective-rank lower bounds for Hadamard, DCT-II, power-law, and softmax attention operators.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_rank_collapse_and_pareto.pdf}
+  \caption{Experimental validation of Theorems~\ref{thm:general-rank} and~\ref{thm:collapse}: (a) exact alignment of 56 divisible binary and composite-RNS ($M=15,210,2310,65520$) rank-collapse gadgets with $R/r = 1-\beta$; (b) exponential decay of relative Frobenius error and tightness gap $(R/R_{\mathrm{LB}})-1$ down to $10^{-6}$; (c) generalized effective-rank lower bounds on real Hadamard, DCT-II, power-law, and softmax attention operators.}
+  \label{fig:exp1}
+\end{figure}
+
+\paragraph{Experiment 2: Multipartite Cut-Rank Blindness, Fixed-$m$ Limits, and Equal-Budget ($m=3^n$) Regimes.}
+All three unfoldings have numerical rank $d$ at $d=2,4,8,16,32$. A separate three-slice alternating truncated-SVD fit ($d=4,6,8,12,16$; 50 sweeps per restart) reproduces the proven error to six decimals and zero for $U_d$. At $d=16$ the copy-tensor error is $0.901388$. For $m=3^n,t=0.02$, the normalized bounds at $n=100$ are $0.9584,1.0385,1.0957,1.1386$ for $d=32,64,128,256$. Figure~\ref{fig:exp2} compares these regimes; these curves evaluate a conditional inequality, not measured communication costs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_multipartite_separation.pdf}
+  \caption{Experimental validation of Theorem~\ref{thm:multipartite} and Proposition~\ref{prop:three-slice}: (a) three-slice ALS approximation versus the exact global optimum $\sqrt{\max(d-3,0)/d}$ (Proposition~\ref{prop:three-slice}) separating $Y_d$ from $U_d$ ($0.000$) despite identical cut ranks $d$; (b) exact conditional fixed-$m=3$ bound~\eqref{eq:thm3-percopy} showing the $t=0.10$ limit $7/6$ vs.\ the $t\to 0$ limit $3/2$; (c) equal-summand-budget ($m=3^n, n=200$) contour map over $(\log_2 d, t)$ showing the finite-$n$ separation contour $>1.0$ alongside the dashed asymptotic $t=0, m=3^n$ reference line at $d=27$.}
+  \label{fig:exp2}
+\end{figure}
+
+\paragraph{Experiment 3: VLSI HPWL Audit, Strictly Feasible Multi-Topology Placement, and True Optimizer Rotation Stability.}
+The 18,000 nondegenerate planar tests give ratios in $[0.70710678,1]$ with no violation. For placement we apply L-BFGS-B to a three-stage sequence of quadratic penalties, using $(\gamma,\lambda)=(0.35,40),(0.12,250),(0.04,1500)$ with \texttt{maxiter=2000}, \texttt{ftol=$10^{-11}$}, and \texttt{gtol=$10^{-7}$}, followed by iterative pair separation and radial center clipping. The bounds constrain center distances and center radii, not full-disk containment inside the die. All 171 inner solver stages across the 45 paired runs and 12 rotation re-optimizations (maximum 524 iterations) and all 57 final-stage solves satisfied the solver's relative objective-reduction criterion, with maximum final gradient infinity-norm $1.37 \times 10^{-2}$ (hence we do not claim strict first-order stationarity or global optimality). Every solution already satisfied both center-spacing and center-radius constraints within $10^{-6}$ prior to post-repair (maximum repair displacement $0.000$). The file \texttt{coordinates.json} records pre- and post-repair coordinates, measured radii, repair displacements, and full per-stage solver telemetry (\texttt{nit}, \texttt{nfev}, \texttt{status}, \texttt{fun}, \texttt{grad\_inf}).
+
+Relative to $K=2$, $K=8$ lowers the hull objective on all three topologies but raises rectilinear MST on all three (Table~\ref{tab:exp3}). The Euclidean MST improves only on the two larger examples. These are geometric proxies, not routed lengths. Re-optimizing the crossbar at $0,15,30,45$ degrees gives hull-objective spreads of $8.249\%,7.286\%,0.370\%$ and Euclidean MST spreads of $7.968\%,9.604\%,0.951\%$ for $K=2,4,8$ respectively. Finite-angle objectives are not exactly rotation invariant.
+
+\begin{table}[t]
+\centering
+\caption{Strictly Feasible Multi-Topology Chiplet Placement (5-Seed Mean, \textbf{0 Spacing Violations} Across All 45 Runs, 171/171 Stages Converged; Relative Change of $K=8$ ATG vs.\ Feasible $K=2$ HPWL).}
+\label{tab:exp3}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Topology} & \textbf{Viol.} & \textbf{$\min d / \rho_{\min}$} & \textbf{$\Delta_{\mathrm{ATG}}$} & \textbf{EMST} & \textbf{OctMST} & \textbf{RMST} & \textbf{HPWL} \\
+\midrule
+12c Crossbar ($\rho_{\min}=1.8$) & 0/0/0 & $1.818 / 1.80$ & $-0.34\%$ & $+0.15\%$ & $+1.01\%$ & $+1.51\%$ & $+1.20\%$ \\
+16c Systolic ($\rho_{\min}=1.6$) & 0/0/0 & $1.617 / 1.60$ & $-0.12\%$ & $-1.06\%$ & $-0.22\%$ & $+2.07\%$ & $+2.89\%$ \\
+20c AI-Hier ($\rho_{\min}=1.5$)  & 0/0/0 & $1.517 / 1.50$ & $-1.64\%$ & $-0.46\%$ & $-0.16\%$ & $+1.07\%$ & $+0.89\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_vlsi_hpwl_and_placement.pdf}
+  \caption{Experimental validation of Theorem~\ref{thm:vlsi}: (a) 18,000-net tightness audit confirming $[1/\sqrt{2}, 1]$ with zero violations; (b) 5-seed strictly feasible placement comparison ($K=8$ vs.\ $K=2$, 0 violations) across three topologies on $\Delta_{\mathrm{ATG}}$, EMST, and OctMST; (c) strictly zero-overlap layout with exclusion circles ($\min d = 1.82 \ge 1.80$).}
+  \label{fig:exp3}
+\end{figure}
+
+\paragraph{Experiment 4: Abelian Subgroup Codes, Gaussian Cut Formula \& Composite-Modulus Indicator Bounds.}
+We exhaustively audit all \textbf{406 labelled nontrivial cuts (both orientations)} across five $0/1$ abelian subgroup indicator codes: $\mathrm{Rep}(3,4)$, $\mathrm{SPC}(3,4)$, the 4-party modular-addition subgroup code $\{(x,y,x,x+y)\} \le \Z_4^4$, binary Hamming $[7,4,3]$ (126 cuts), and Reed--Muller $RM(1,3)$ $[8,4,4]$ (254 cuts). Every cut exhibits \textbf{0 rank discrepancy} between Goursat's formula and SVD, and flat singular spectra to machine precision ($< 6.7\times 10^{-16}$). A 3600-angle quadrature matches 100,000-sample Gaussian Monte Carlo to within $0.084\%$ (Table~\ref{tab:exp4}, Figure~\ref{fig:exp4}). At the vertices of a regular unit-side polygon, project onto each direction, sort, and sum consecutive gaps times the binary log of the corresponding cut rank. Integrate over $[0,\pi)$ with factor $1/2$. The Gaussian comparison averages the same gap sum over standard bivariate Gaussian directions and multiplies by $\sqrt{2\pi}/2$; radial independence and mean radius $\sqrt{\pi/2}$ give the same integral in expectation. The last column applies the identity estimate to the extracted maximum-rank identity minor with its own relative error budget, not to a Fourier transform or to an encryption implementation.
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive Goursat Audit, Gaussian Cut Formula, and RNS Modular Rank Bounds ($\epsilon=0.05, b=4$) on $0/1$ Abelian Subgroup Indicator Codes.}
+\label{tab:exp4}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Subgroup Indicator Code} & \textbf{Cuts} & \textbf{Rank misses} & \textbf{$r_{\max}$} & \textbf{$H_{\mathrm{quad}}$ (bits)} & \textbf{$H_{\mathrm{MC}}$ (diff)} & \textbf{$R_{\mathrm{LB}}$ ($M=2^{32}$)} \\
+\midrule
+Repetition $\mathrm{Rep}(3, d=4)$ & 6 & 0 & 4 & 3.0000 & 2.9989 (0.038\%) & 3.539 \\
+Parity/XOR $\mathrm{SPC}(3, d=4)$ & 6 & 0 & 4 & 3.0000 & 2.9989 (0.038\%) & 3.539 \\
+Mod-Sum $\{(x,y,x,x+y)\}$ ($d=4$) & 14 & 0 & 16 & 5.6569 & 5.6521 (0.083\%) & 14.155 \\
+Hamming $[7,4,3]$ & 126 & 0 & 8 & 7.4194 & 7.4172 (0.029\%) & 7.078 \\
+Reed--Muller $RM(1,3)$ $[8,4,4]$ & 254 & 0 & 16 & 10.0547 & 10.0487 (0.060\%) & 14.155 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_abelian_codes_and_rns.pdf}
+  \caption{Experimental validation of Theorem~\ref{thm:abelian}: (a) angular quadrature versus 100k-sample Monte Carlo Gaussian Cut values on five $0/1$ subgroup indicator codes; (b) exact Goursat cut-rank profile across partition sizes for Hamming $[7,4,3]$ and $RM(1,3)$; (c) identity-minor rank bounds versus modulus size.}
+  \label{fig:exp4}
+\end{figure}
+
+\FloatBarrier
+\section{Limitations, Scope Boundaries, and Future Work}
+\label{sec:limitations}
+
+We summarize the exact boundaries of our results:
+\begin{enumerate}
+  \item \emph{Unconditional vs.\ ATG-Parameterized Results.} Theorems~\ref{thm:general-rank}, \ref{thm:collapse}, \ref{thm:multipartite}(a), \ref{thm:vlsi}, and \ref{thm:abelian} do not depend on OpenAI's December~11, 2026 preprint; their discrete/algebraic cores are verified unconditionally in Lean~4.37.1, and their real/geometric bridges are stated explicitly in Table~\ref{tab:formal}. Theorem~\ref{thm:multipartite}(b) and Corollary~\ref{cor:vlsi-quant} are conditional on the explicit \texttt{PlanarATGData} interface (\texttt{h\_two\_error}, \texttt{h\_direct\_sum}) encoding~\cite{OAI:ATG2026}.
+  \item \emph{Finite budgets.} The direct-sum term cannot be dropped for exponentially many summands. Our comparison concerns a specified construction, not an optimal decomposition of $U_d^{\otimes n}$.
+  \item \emph{Placement.} The synthetic center model has no obstacles, legal-cell rows or detailed routing. Geometric improvements should not be interpreted as timing improvements.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{OAI:Euclidean2026}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, OpenAI Math Release preprint, Nov.\ 24, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI:ATG2026}
+OpenAI, \emph{Arithmetic tensor geometry}, OpenAI Math Release preprint, Dec.\ 11, 2026 (Theorems~1.1, 2.1, and Section~13), \url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}.
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ 384 (1988), 102--152.
+
+\bibitem{CW1990}
+D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ 9 (1990), 251--280.
+
+\bibitem{ForneyTrott2004}
+G.~D.~Forney and M.~D.~Trott, \emph{The dynamics of group codes: dual abelian group codes and systems}, IEEE Trans.\ Inform.\ Theory 50 (2004), 2935--2965.
+
+\bibitem{Caldwell2000}
+A.~E.~Caldwell, A.~B.~Kahng, and I.~L.~Markov, \emph{Can recursive bisection alone produce routable placements?}, Proc.\ DAC (2000), 477--482.
+\end{thebibliography}
+
+\end{document}

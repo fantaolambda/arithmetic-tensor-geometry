@@ -1,0 +1,480 @@
+{
+  "exp3a_audit": {
+    "total_nets_tested": 18000,
+    "violations": 0,
+    "empirical_min_ratio": 0.70710678,
+    "theoretical_min_ratio": 0.70710678,
+    "empirical_max_ratio": 1.0,
+    "theoretical_max_ratio": 1.0,
+    "by_pin_count": {
+      "2": {
+        "count": 2996,
+        "min": 0.707107,
+        "mean": 0.792543,
+        "max": 1.0
+      },
+      "3": {
+        "count": 3000,
+        "min": 0.707107,
+        "mean": 0.787392,
+        "max": 1.0
+      },
+      "4": {
+        "count": 3000,
+        "min": 0.708075,
+        "mean": 0.788904,
+        "max": 1.0
+      },
+      "8": {
+        "count": 3000,
+        "min": 0.708359,
+        "mean": 0.801785,
+        "max": 0.966706
+      },
+      "16": {
+        "count": 3000,
+        "min": 0.71303,
+        "mean": 0.818465,
+        "max": 0.963264
+      },
+      "32": {
+        "count": 3000,
+        "min": 0.710562,
+        "mean": 0.842635,
+        "max": 0.988462
+      }
+    },
+    "extremal_witnesses": {
+      "Axis-Aligned Rectangle": {
+        "delta_atg": 8.0,
+        "hpwl": 8.0,
+        "ratio": 1.0
+      },
+      "45-deg Diagonal Segment": {
+        "delta_atg": 5.656854249492381,
+        "hpwl": 8.0,
+        "ratio": 0.7071067811865476
+      },
+      "Equilateral Triangle": {
+        "delta_atg": 1.5,
+        "hpwl": 1.8660254037844386,
+        "ratio": 0.8038475772933681
+      },
+      "Regular 64-gon (Disk)": {
+        "delta_atg": 3.140331156954751,
+        "hpwl": 4.0,
+        "ratio": 0.7850827892386878
+      }
+    }
+  },
+  "exp3b_feasible_multi_topology": {
+    "Topo1-12c-Crossbar": {
+      "K2": {
+        "Delta_ATG": {
+          "mean": 296.3702,
+          "std": 12.4473
+        },
+        "HPWL": {
+          "mean": 371.3118,
+          "std": 17.5211
+        },
+        "EMST": {
+          "mean": 335.5548,
+          "std": 14.9838
+        },
+        "OctMST": {
+          "mean": 351.2727,
+          "std": 16.8081
+        },
+        "RMST": {
+          "mean": 386.4847,
+          "std": 22.9526
+        },
+        "min_dist": {
+          "mean": 1.8181,
+          "std": 0.0003
+        },
+        "total_violations": 0
+      },
+      "K4": {
+        "Delta_ATG": {
+          "mean": 295.7515,
+          "std": 12.8826
+        },
+        "HPWL": {
+          "mean": 375.3959,
+          "std": 17.8262
+        },
+        "EMST": {
+          "mean": 336.764,
+          "std": 13.718
+        },
+        "OctMST": {
+          "mean": 353.1213,
+          "std": 14.7519
+        },
+        "RMST": {
+          "mean": 392.089,
+          "std": 23.5506
+        },
+        "min_dist": {
+          "mean": 1.8182,
+          "std": 0.0003
+        },
+        "total_violations": 0
+      },
+      "K8": {
+        "Delta_ATG": {
+          "mean": 295.3741,
+          "std": 12.9025
+        },
+        "HPWL": {
+          "mean": 375.7647,
+          "std": 16.8768
+        },
+        "EMST": {
+          "mean": 336.0675,
+          "std": 12.8107
+        },
+        "OctMST": {
+          "mean": 354.8171,
+          "std": 13.7759
+        },
+        "RMST": {
+          "mean": 392.3136,
+          "std": 22.6619
+        },
+        "min_dist": {
+          "mean": 1.8182,
+          "std": 0.0002
+        },
+        "total_violations": 0
+      },
+      "K8_vs_K2_pct": {
+        "Delta_ATG": -0.336,
+        "EMST": 0.153,
+        "OctMST": 1.009,
+        "RMST": 1.508,
+        "HPWL": 1.199
+      },
+      "K4_vs_K2_pct": {
+        "Delta_ATG": -0.209,
+        "EMST": 0.36,
+        "OctMST": 0.526,
+        "RMST": 1.45,
+        "HPWL": 1.1
+      }
+    },
+    "Topo2-16c-Systolic": {
+      "K2": {
+        "Delta_ATG": {
+          "mean": 395.3616,
+          "std": 6.595
+        },
+        "HPWL": {
+          "mean": 490.1273,
+          "std": 7.716
+        },
+        "EMST": {
+          "mean": 446.5792,
+          "std": 12.2159
+        },
+        "OctMST": {
+          "mean": 467.3999,
+          "std": 12.9562
+        },
+        "RMST": {
+          "mean": 527.5115,
+          "std": 8.8251
+        },
+        "min_dist": {
+          "mean": 1.6171,
+          "std": 0.0003
+        },
+        "total_violations": 0
+      },
+      "K4": {
+        "Delta_ATG": {
+          "mean": 396.6272,
+          "std": 5.5526
+        },
+        "HPWL": {
+          "mean": 506.4015,
+          "std": 8.1069
+        },
+        "EMST": {
+          "mean": 443.2083,
+          "std": 8.0093
+        },
+        "OctMST": {
+          "mean": 465.0294,
+          "std": 8.4396
+        },
+        "RMST": {
+          "mean": 538.5274,
+          "std": 12.6974
+        },
+        "min_dist": {
+          "mean": 1.617,
+          "std": 0.0003
+        },
+        "total_violations": 0
+      },
+      "K8": {
+        "Delta_ATG": {
+          "mean": 394.9024,
+          "std": 6.1011
+        },
+        "HPWL": {
+          "mean": 504.2683,
+          "std": 10.6497
+        },
+        "EMST": {
+          "mean": 441.8429,
+          "std": 9.7391
+        },
+        "OctMST": {
+          "mean": 466.3679,
+          "std": 11.1746
+        },
+        "RMST": {
+          "mean": 538.4161,
+          "std": 14.3209
+        },
+        "min_dist": {
+          "mean": 1.617,
+          "std": 0.0004
+        },
+        "total_violations": 0
+      },
+      "K8_vs_K2_pct": {
+        "Delta_ATG": -0.116,
+        "EMST": -1.061,
+        "OctMST": -0.221,
+        "RMST": 2.067,
+        "HPWL": 2.885
+      },
+      "K4_vs_K2_pct": {
+        "Delta_ATG": 0.32,
+        "EMST": -0.755,
+        "OctMST": -0.507,
+        "RMST": 2.088,
+        "HPWL": 3.32
+      }
+    },
+    "Topo3-20c-AI-Hier": {
+      "K2": {
+        "Delta_ATG": {
+          "mean": 408.0018,
+          "std": 13.2425
+        },
+        "HPWL": {
+          "mean": 503.4756,
+          "std": 14.1687
+        },
+        "EMST": {
+          "mean": 468.1999,
+          "std": 16.568
+        },
+        "OctMST": {
+          "mean": 489.7194,
+          "std": 16.6351
+        },
+        "RMST": {
+          "mean": 530.7532,
+          "std": 15.9871
+        },
+        "min_dist": {
+          "mean": 1.5169,
+          "std": 0.0004
+        },
+        "total_violations": 0
+      },
+      "K4": {
+        "Delta_ATG": {
+          "mean": 401.1104,
+          "std": 13.5828
+        },
+        "HPWL": {
+          "mean": 501.5888,
+          "std": 13.4294
+        },
+        "EMST": {
+          "mean": 466.0093,
+          "std": 16.6632
+        },
+        "OctMST": {
+          "mean": 487.3958,
+          "std": 17.6339
+        },
+        "RMST": {
+          "mean": 528.4221,
+          "std": 13.4793
+        },
+        "min_dist": {
+          "mean": 1.517,
+          "std": 0.0002
+        },
+        "total_violations": 0
+      },
+      "K8": {
+        "Delta_ATG": {
+          "mean": 401.3111,
+          "std": 13.9014
+        },
+        "HPWL": {
+          "mean": 507.9524,
+          "std": 19.2127
+        },
+        "EMST": {
+          "mean": 466.0289,
+          "std": 15.5973
+        },
+        "OctMST": {
+          "mean": 488.942,
+          "std": 17.602
+        },
+        "RMST": {
+          "mean": 536.4171,
+          "std": 19.2598
+        },
+        "min_dist": {
+          "mean": 1.5168,
+          "std": 0.0003
+        },
+        "total_violations": 0
+      },
+      "K8_vs_K2_pct": {
+        "Delta_ATG": -1.64,
+        "EMST": -0.464,
+        "OctMST": -0.159,
+        "RMST": 1.067,
+        "HPWL": 0.889
+      },
+      "K4_vs_K2_pct": {
+        "Delta_ATG": -1.689,
+        "EMST": -0.468,
+        "OctMST": -0.474,
+        "RMST": -0.439,
+        "HPWL": -0.375
+      }
+    }
+  },
+  "exp3c_true_optimizer_rotation": {
+    "angles_deg": [
+      0.0,
+      15.0,
+      30.0,
+      45.0
+    ],
+    "runs": {
+      "K2": [
+        {
+          "angle_deg": 0.0,
+          "Delta_ATG": 279.0494,
+          "EMST": 319.3939,
+          "HPWL": 349.5683,
+          "min_dist": 1.818365
+        },
+        {
+          "angle_deg": 15.0,
+          "Delta_ATG": 282.8982,
+          "EMST": 324.9956,
+          "HPWL": 356.0486,
+          "min_dist": 1.81856
+        },
+        {
+          "angle_deg": 30.0,
+          "Delta_ATG": 302.068,
+          "EMST": 341.9109,
+          "HPWL": 375.578,
+          "min_dist": 1.817732
+        },
+        {
+          "angle_deg": 45.0,
+          "Delta_ATG": 279.7253,
+          "EMST": 316.6786,
+          "HPWL": 350.3987,
+          "min_dist": 1.818518
+        }
+      ],
+      "K4": [
+        {
+          "angle_deg": 0.0,
+          "Delta_ATG": 281.0224,
+          "EMST": 322.9829,
+          "HPWL": 352.3594,
+          "min_dist": 1.818365
+        },
+        {
+          "angle_deg": 15.0,
+          "Delta_ATG": 278.2028,
+          "EMST": 313.8502,
+          "HPWL": 350.6027,
+          "min_dist": 1.818696
+        },
+        {
+          "angle_deg": 30.0,
+          "Delta_ATG": 298.4737,
+          "EMST": 343.9928,
+          "HPWL": 379.3045,
+          "min_dist": 1.817794
+        },
+        {
+          "angle_deg": 45.0,
+          "Delta_ATG": 281.0226,
+          "EMST": 322.9818,
+          "HPWL": 359.7602,
+          "min_dist": 1.818366
+        }
+      ],
+      "K8": [
+        {
+          "angle_deg": 0.0,
+          "Delta_ATG": 306.725,
+          "EMST": 348.2989,
+          "HPWL": 383.8149,
+          "min_dist": 1.818353
+        },
+        {
+          "angle_deg": 15.0,
+          "Delta_ATG": 306.4684,
+          "EMST": 347.3971,
+          "HPWL": 396.7228,
+          "min_dist": 1.818354
+        },
+        {
+          "angle_deg": 30.0,
+          "Delta_ATG": 305.5938,
+          "EMST": 345.0193,
+          "HPWL": 387.3995,
+          "min_dist": 1.818281
+        },
+        {
+          "angle_deg": 45.0,
+          "Delta_ATG": 306.7253,
+          "EMST": 348.3011,
+          "HPWL": 392.3576,
+          "min_dist": 1.818353
+        }
+      ]
+    },
+    "spread_pct": {
+      "K2": {
+        "Delta_ATG_spread_pct": 8.249,
+        "EMST_spread_pct": 7.968,
+        "HPWL_spread_pct": 7.441
+      },
+      "K4": {
+        "Delta_ATG_spread_pct": 7.286,
+        "EMST_spread_pct": 9.604,
+        "HPWL_spread_pct": 8.186
+      },
+      "K8": {
+        "Delta_ATG_spread_pct": 0.37,
+        "EMST_spread_pct": 0.951,
+        "HPWL_spread_pct": 3.363
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "project": "ATG-CS",
+  "revision": "revision4",
+  "generated_utc": "2026-12-25T10:30:52.010315+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.9",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "z3": "5.5.0"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "lean_version": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "pdflatex_version": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "xelatex_version": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+    "pandoc_version": "pandoc 3.9"
+  },
+  "experiment_parameters": {
+    "entrypoint": "python experiments/run_all.py",
+    "exp1": {
+      "divisible_cases": 56,
+      "non_divisible_cases": 7,
+      "total_cases": 63,
+      "r_div": 64,
+      "binary_moduli": [
+        16,
+        256,
+        4096,
+        65536
+      ],
+      "rns_moduli": [
+        15,
+        210,
+        2310,
+        65520
+      ],
+      "random_seed": 42
+    },
+    "exp2": {
+      "als_seed": 7,
+      "als_iters": 50,
+      "d_sweep": [
+        4,
+        6,
+        8,
+        12,
+        16
+      ],
+      "d_phase": 16,
+      "fixed_m": 3
+    },
+    "exp3": {
+      "topologies": [
+        "Topo1-12c-Crossbar",
+        "Topo2-16c-Systolic",
+        "Topo3-20c-AI-Hier"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "K_values": [
+        2,
+        4,
+        8
+      ],
+      "rotation_angles_deg": [
+        0,
+        15,
+        30,
+        45
+      ],
+      "stages_gamma_penalty": [
+        [
+          0.35,
+          40.0
+        ],
+        [
+          0.12,
+          250.0
+        ],
+        [
+          0.04,
+          1500.0
+        ]
+      ],
+      "optimizer": "L-BFGS-B",
+      "maxiter": 2000,
+      "ftol": 1e-11,
+      "gtol": 1e-07,
+      "feasibility_tol": 1e-06
+    },
+    "exp4": {
+      "mc_samples": 100000,
+      "mc_seed": 42,
+      "quadrature_angles": 3600,
+      "cuts_audited": 406
+    }
+  },
+  "verified_totals": {
+    "lean_declarations_audited": 29,
+    "lean_sorry_count": 0,
+    "lean_custom_axioms": 0,
+    "z3_checks_passed": 14,
+    "exp1_cases": 63,
+    "exp3_runs": 57,
+    "exp3_stages_converged": "171/171",
+    "exp3_max_repair_disp": 0.0,
+    "exp4_cuts_audited": 406
+  },
+  "files_sha256": {
+    "experiments/exp1_spectral_modular_rank.py": "84b40fe88677e7d102645eaab499eed3a1ed7dde15a173ffe74326fd6d5f6f3b",
+    "experiments/exp2_multipartite_cw_vs_ghz.py": "7f7f9d5edbbae3c9d5ab5459b59e578a58fb5c38f5afc105e836b9030f98f3d4",
+    "experiments/exp3_vlsi_hpwl_equivalence.py": "258d6bb8f234f1257b9b465caef579327e51c3fd6f1d6dc217da6b2cf8482cdd",
+    "experiments/exp4_abelian_codes_and_rns.py": "2ba4a8c0e4a1d0002d21ad87f2c8cf9000277ac10dce21507101484ea434de37",
+    "experiments/run_all.py": "f55ee62b0039e33581a65fddf158fccfd4e43d345f6ac3eccecb52f8f50564a5",
+    "experiments/z3_smt_audit.py": "343807205f9c52180eabb6834597b33b638062056cfda58e27e58c602bd8ef20",
+    "figures/fig1_rank_collapse_and_pareto.pdf": "baf24c78bf6baaaac9acf7300dff82de87f7746726923d864bfb6b4638c99174",
+    "figures/fig1_rank_collapse_and_pareto.png": "c8506ac3c91fe936aae28082c28c779e0171c0904b550957531a3e5526a25ad6",
+    "figures/fig2_multipartite_separation.pdf": "a53898871aada369214bb769e46244bf264f695f6d19543636356a78b5643668",
+    "figures/fig2_multipartite_separation.png": "34d75ed14d3c4c2ddd9fa8151910957523670409b2997372f6c363085f555a02",
+    "figures/fig3_vlsi_hpwl_and_placement.pdf": "9559ca3de4888efe9604d72bfc1a5527025cf40dcb4cd14f9246ff4aa6a5c96b",
+    "figures/fig3_vlsi_hpwl_and_placement.png": "7ada43ce96fe652579de5335ebe6a39235399850722a142a482ab2d8a1e4bf48",
+    "figures/fig4_abelian_codes_and_rns.pdf": "9b5a8a5786b064d48c0cdca52d0d9efd9836477c204105d736b4d1311d12a663",
+    "figures/fig4_abelian_codes_and_rns.png": "9bb352f148ad7e748d7fa1bf0fc8abfef683485ad651e08f65a65a46b5fc7034",
+    "lean/ATGCS/AbelianCodes.lean": "4265ed0634695fec48bbea58b1954a225fd2da322317f5f5d813b6bcaca4c05f",
+    "lean/ATGCS/Basic.lean": "8360c2f422ecebc7f1d885e73b656a18a8fe8a8d68753732ae221876247ace7f",
+    "lean/ATGCS/DivisibilityBound.lean": "5b75621c84ba776492077772a47627efe011483731ed228e0b90905d2ee7cd1b",
+    "lean/ATGCS/ExactBlocks.lean": "f95c7127018afb663fc2ef445aa33c46911bd3b1c2bd88f775212e43bf0ea059",
+    "lean/ATGCS/MultipartiteGap.lean": "bfc60295c523f0eb92c1533af83395c3c79fb66b9e9da4eff7d83bdab632b847",
+    "lean/ATGCS/RankCollapse.lean": "42089e795082d66c3fe4023319ff4e39a93673aad08ac92a6a6e737c1a3ae968",
+    "lean/ATGCS/VLSIHPWL.lean": "479d2042ef6c597db4747ea73eeb4b22d24d8c050afa3824eed180c2011134d5",
+    "lean/ATGCS.lean": "af9612a4ed6f504307e55aedca00fb72a7cfc4bc44ad41ba0229e06eef545b36",
+    "lean/lake-manifest.json": "31889bbe7b2fd5ec821af78a12064cd9a8d33304fccecc8d8194744924a2ea23",
+    "lean/lakefile.toml": "33fca068cead09b35c41923311fd254f53c96209f67605f78280417749f2bed6",
+    "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "paper/main.pdf": "738fd33eea9405a27fc6f5272c380c99ea0b2161494eabe3eb867ee922d0c925",
+    "paper/main.tex": "e7293339f06c8943a09bea9712ad369aef9b0cdc542e7a575cead7f0ac598bd4",
+    "paper/PAPER_ZH.md": "d16387a7948ef29b75ef0e4f8995a2a03820d707c7bf8e3a9ef66451a4075284",
+    "paper/PAPER_ZH.pdf": "d534a04c2f0d7c3108fd83004255c8cf256f3f46649dac46f354786a83d868ce",
+    "README_ZH.md": "200d802e3a325712a28c92861098286728707178e4de8d34cb2fb9d71cf2e4e4",
+    "results/coordinates.json": "ac6b817c23e48c6ade10115f80a1662bfaa9c90dae1e79240a46a8ad3864b80f",
+    "results/exp1_results.json": "78853d35215625b91a54801e93733baa4860c365b82f5c4a1d16ede06306d925",
+    "results/exp2_results.json": "fb519f2d4d6b21736d51338b4518bbde62acc8d04eb0f3bc265137ceacc08acd",
+    "results/exp3_results.json": "f125932d4f5acc59edbea890aee36a4775a6c10c5a783fdf340664c196dc12ba",
+    "results/exp4_results.json": "0ae7e7d5266ade09d2980747271cfd3e92ce0fc9fe2011ddcb9b46c033173d21",
+    "results/latex_compile.log": "f3d594ec7b13aea6047c60bac0a34aa6efb240314c3151ebc357881c8a6d762c",
+    "results/lean.log": "b1b4fec1187da0ab572b2fb1433b54335f39703a4035523f54a0a5edfd16b9a2",
+    "results/run.log": "2e6c72cce6ae0c678718d8a1c3774c161415a0c2a4159d880790621a32404132",
+    "results/z3_smt_audit.json": "dc8955c42206188d86ecb56fc330a456eca5b62b6faaf7273f7c0cba390bbc21"
+  }
+}

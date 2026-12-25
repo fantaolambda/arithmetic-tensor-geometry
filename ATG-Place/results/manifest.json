@@ -1,0 +1,438 @@
+{
+  "project": "ATG-Place (Revision 4)",
+  "generated_utc": "2026-12-25T10:30:56.008439+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python_venv": "3.13.9",
+    "venv_packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "z3": "5.5.0"
+    },
+    "torch_env": {
+      "python": "3.10.19",
+      "torch": "2.9.1+cu130",
+      "cuda": "13.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "gpu": "NVIDIA GeForce RTX 5080"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "lean_version": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "pdflatex_version": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "xelatex_version": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+    "pandoc_version": "pandoc 3.9",
+    "deterministic_cuda": {
+      "torch_use_deterministic_algorithms": true,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    }
+  },
+  "experiment_parameters": {
+    "circuits": [
+      "ibm01",
+      "ibm02",
+      "ibm03",
+      "ibm04",
+      "ibm06",
+      "ibm07",
+      "ibm08",
+      "ibm10",
+      "ibm12",
+      "ibm18"
+    ],
+    "seeds": [
+      42,
+      137,
+      2026
+    ],
+    "modes": [
+      "hpwl",
+      "atg4",
+      "atg8",
+      "atg_hybrid"
+    ],
+    "placer": {
+      "max_iters": 700,
+      "target_overflow": 0.06,
+      "target_density": 1.0,
+      "use_fillers": true,
+      "grid_bins_options": [
+        128,
+        256,
+        512
+      ],
+      "refinement_max_iters": 60,
+      "evict_trapped_fillers": true
+    },
+    "legalizer": {
+      "phase1a_max_iters": 600,
+      "macro_order": "(-area, original_node_id)",
+      "tie_break": "(L1, L2, y, x)",
+      "strip_sweep_tol": 1e-05
+    },
+    "routing": {
+      "grid": [
+        64,
+        64
+      ],
+      "edge_counts": {
+        "H": 4032,
+        "V": 4032,
+        "D1": 3969,
+        "D2": 3969
+      },
+      "negotiation_passes": 3,
+      "protocols": {
+        "A": {
+          "scales": [
+            0.9,
+            1.0,
+            1.1
+          ],
+          "percentile": 85,
+          "floor": 4.0
+        },
+        "B": {
+          "scales": [
+            0.9,
+            1.0,
+            1.1
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "B07": {
+          "scales": [
+            0.9,
+            1.0,
+            1.1
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            0.7,
+            0.7
+          ]
+        },
+        "C": {
+          "scales": [
+            1.0
+          ],
+          "budget_source": "ManhA"
+        }
+      }
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "rng_seed": 2026,
+      "unit": "circuit (n=10)"
+    },
+    "chiplet_3d": {
+      "audit_nets": 20000,
+      "stacks": [
+        "AI-Acc-32-2T",
+        "AI-Acc-64-4T",
+        "AI-Acc-96-4T"
+      ],
+      "seeds": [
+        42,
+        137,
+        2026
+      ]
+    }
+  },
+  "verified_totals": {
+    "iccad04_circuits": 10,
+    "movable": 560380,
+    "macros": 3594,
+    "nets": 580878,
+    "pins": 2274932,
+    "deg_ge4_nets": 174723,
+    "layouts_total": 120,
+    "layouts_passed_dual_legality": 120,
+    "full_net_routing_runs": 1560,
+    "lean_audited_declarations": 14,
+    "lean_sorry_count": 0,
+    "lean_custom_axioms": 0,
+    "z3_checks_passed": 7,
+    "z3_checks_total": 7,
+    "chiplet_3d_audit_nets": 20000,
+    "chiplet_3d_layouts": 27,
+    "bootstrap_resamples": 10000
+  },
+  "sealed_trees": {
+    "results_placement": {
+      "file_count": 600,
+      "total_bytes": 170274794,
+      "tree_sha256": "3cef0bf6a87ce3cefc5c32162ca2530f412accde3cb16218bb7a7662842d356b"
+    },
+    "benchmarks": {
+      "file_count": 60,
+      "total_bytes": 116645593,
+      "tree_sha256": "870b1bd41b79dcd3d2f004f82e03cccb3f0fb2fbebe72a6c4922ab8a3771fc06"
+    }
+  },
+  "files": {
+    "figures/fig1_crofton_theory_and_anisotropy.pdf": {
+      "bytes": 81147,
+      "sha256": "058ae9f023a750e190e390607e7037fb224e7a9571e235db4a38574b645a467b"
+    },
+    "figures/fig1_crofton_theory_and_anisotropy.png": {
+      "bytes": 445784,
+      "sha256": "b29447b18813981bbc351757eb1b56d49270c156a216e2df04eba0fc6daa03c6"
+    },
+    "figures/fig2_ibm_wl_and_congestion.pdf": {
+      "bytes": 51804,
+      "sha256": "92dc60dce2699b18cf9435e740d205df5ec6fdcad0ef0c694263b2754c0fdeb3"
+    },
+    "figures/fig2_ibm_wl_and_congestion.png": {
+      "bytes": 496227,
+      "sha256": "ce2b3fbac9cb5e89a41e03d15a5deb967d9f658d26f6e48d143fb5f062d14638"
+    },
+    "figures/fig3_rudy_heatmaps_and_convergence.pdf": {
+      "bytes": 206627,
+      "sha256": "fe547a56da8169cec5d95ec6f613acac9461b840f2ac0752fe579fa41ff9d890"
+    },
+    "figures/fig3_rudy_heatmaps_and_convergence.png": {
+      "bytes": 556836,
+      "sha256": "a00a8fd788b70a11ce1b760522542c73461c1c48ff59ac25a5028a0b39085516"
+    },
+    "figures/fig4_3d_chiplet_placement.pdf": {
+      "bytes": 74127,
+      "sha256": "4dd0b07b5eee82c1bc8c0917ae9d47b439bd93ff683031564e80cfff14941b45"
+    },
+    "figures/fig4_3d_chiplet_placement.png": {
+      "bytes": 633911,
+      "sha256": "24170b6cb37cb863d47b6909968e15d2d3c60412246e23552b4e29894f008aad"
+    },
+    "figures/fig5_gpu_edges.pdf": {
+      "bytes": 40111,
+      "sha256": "65b1d91a82e88f3669d4b882e15d2c50506fb0d323a258bf6c9864360b0ab82c"
+    },
+    "figures/fig5_gpu_edges.png": {
+      "bytes": 321219,
+      "sha256": "c5d99fabe66c49e648afd89a65bcf2be9810d758e5fe5e47bea203516a6333d8"
+    },
+    "lean/ATGPlace/OctilinearCrofton.lean": {
+      "bytes": 23028,
+      "sha256": "c8103c73c4343959495bbec94771f662906aeb1c9627ef086dc150f1693d965d"
+    },
+    "lean/ATGPlace/OrderedReal.lean": {
+      "bytes": 20260,
+      "sha256": "3c93bbe89b258c27e807bf1ccfe7c9427f487ba4387e2ce2a7790d3845c2fda5"
+    },
+    "lean/ATGPlace/SmoothATG.lean": {
+      "bytes": 10496,
+      "sha256": "0529401316f6507ac85b5338ed406fe368cca2ee2825137b99c4884aee8fcffd"
+    },
+    "lean/ATGPlace/ThreeDimHPWL.lean": {
+      "bytes": 19533,
+      "sha256": "1e2d5f327d094bc821e91a542b120ac25b6e841da0fe2db138c1c4f0f90eb5de"
+    },
+    "lean/ATGPlace/TwoDimHPWL.lean": {
+      "bytes": 7652,
+      "sha256": "35545d9ae127ea0a882b060fc5656a8b84a86b84e0d9bcc83207db06dfbc46ae"
+    },
+    "lean/ATGPlace.lean": {
+      "bytes": 1034,
+      "sha256": "749b4cb4f23473556b54ec2b98f42e280bdb9de0e41c1e820b85b6e495248715"
+    },
+    "lean/lake-manifest.json": {
+      "bytes": 140,
+      "sha256": "4fb59a8d7c6addf7babc795894d7da83f6432ac91f621f78d3a10ac88bfb63e0"
+    },
+    "lean/lakefile.toml": {
+      "bytes": 98,
+      "sha256": "536200349f4f51e1d87240229b9dfa30328eac9132c2b3ce19a53c6118ba9f58"
+    },
+    "lean/lean-toolchain": {
+      "bytes": 25,
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    "paper/dac_main.pdf": {
+      "bytes": 761528,
+      "sha256": "2cd5c293514ef25a9229d5566d047123b93c3e8e5e56d93a7626403cbe00dc9e"
+    },
+    "paper/dac_main.tex": {
+      "bytes": 41071,
+      "sha256": "ad6b92877bed2a5a2ad177f4d3107e0fe7e0c234e0f8a70e66b7811aba02c28b"
+    },
+    "paper/DAC_PAPER_ZH.md": {
+      "bytes": 22364,
+      "sha256": "d39fb6d57dae6c5973e8b8a23d982ba0ade53501207766044b74f7399161b969"
+    },
+    "paper/DAC_PAPER_ZH.pdf": {
+      "bytes": 645092,
+      "sha256": "cabc14716d2ad7f81973920c3af34fa3e497aba41f13a2a2c83fd586b6bf668f"
+    },
+    "paper/dac_submission.pdf": {
+      "bytes": 734670,
+      "sha256": "8f617bc6fc81be255aab2a40f36cdb8f57c13de391253b6041c72f85f676ca64"
+    },
+    "paper/dac_submission.tex": {
+      "bytes": 25998,
+      "sha256": "e7e59ab1f0d78a9d5efd2ef57a0db5a17b583a9484942bb52aa387240f8db63a"
+    },
+    "README_ZH.md": {
+      "bytes": 6884,
+      "sha256": "46fbf36c408c33f0948a602d96bcf6aabebbf64f85368efae16e8164f1d20a08"
+    },
+    "results/chiplet_3d_results.json": {
+      "bytes": 25380,
+      "sha256": "1b2eb90f2f351ec488fffce3bf654cdbfe53fc1cc74e414cec5bb53b2c47a595"
+    },
+    "results/chiplet_3d_snapshots.npz": {
+      "bytes": 25349,
+      "sha256": "d563f7eee33ad45f50e9716c93ffb1d2eca001746b9e1e284559f4164b61b5d0"
+    },
+    "results/ibm_benchmark_results.json": {
+      "bytes": 761658,
+      "sha256": "5691e8a7adf7393f975756b0daed2abcdc157964289c266d4ffb2b191db90a85"
+    },
+    "results/ibm_visual_snapshots.npz": {
+      "bytes": 2099019,
+      "sha256": "b1f842ce031d8e874599dcf1fb37c23939effee55969a9baffddd7de091fc0bb"
+    },
+    "results/logs/3d.log": {
+      "bytes": 4722,
+      "sha256": "a06228faa019a0da3f72d660ea933f55eb961d727005482b12b7e0636d66667a"
+    },
+    "results/logs/fig.log": {
+      "bytes": 1056,
+      "sha256": "be09bee166f22a33be2782a70d8f0bb0640a15de8cea6bd17b96231428c9d6ca"
+    },
+    "results/logs/gpu_edges.log": {
+      "bytes": 7820,
+      "sha256": "14809fb8cf30134d08681d7109e618794ec1225158b1d282f6cb05054af1b03d"
+    },
+    "results/logs/ibm.log": {
+      "bytes": 34732,
+      "sha256": "21732598dd50d8b1023616648b21ebac063533d81d192b2ea139a9291b06e3e5"
+    },
+    "results/logs/ibm10_diagnostic.json": {
+      "bytes": 31275,
+      "sha256": "db6e8ac82340ed8f0c459f15b0697e1bbd0cb9835b3956d549c5ac4f7bdfee1c"
+    },
+    "results/logs/ibm10_repeatability_and_replay.json": {
+      "bytes": 20896,
+      "sha256": "22375b76ea851eb4dc6866cc05f7eea04bdc8a73594383022f210648a72385b7"
+    },
+    "results/logs/latex_compile.log": {
+      "bytes": 23643,
+      "sha256": "19fe53810700f6e5f11d00678c1064db0582918d073fcea8cbf46a135f15b75a"
+    },
+    "results/logs/stats.log": {
+      "bytes": 4698,
+      "sha256": "3b87563050b005e9abe4d76309e7711cd16a031e82060c2c9cb0067316f445cf"
+    },
+    "results/routing/capacities.json": {
+      "bytes": 18108,
+      "sha256": "e5aed74dd699bc9688b4f676e1bfd893f8217aa62780c069bb847454381a0009"
+    },
+    "results/routing/gpu_edges.csv": {
+      "bytes": 309491,
+      "sha256": "c0bee6d02b2b44fd69d9b8060b28db1e7e59daf4079b58c06284fa1940523d3a"
+    },
+    "results/tables/bootstrap.json": {
+      "bytes": 12550,
+      "sha256": "19aede1f49e0ee615b41d1908e8cb539f3b38dc34483bad4e20ebc4acce3e775"
+    },
+    "results/tables/full.csv": {
+      "bytes": 80610,
+      "sha256": "1b7b982bd9635fef7e60ccafa8b7c7687563daab0327e69592f6b1fd6b4c7d77"
+    },
+    "results/tables/full_stats.json": {
+      "bytes": 50021,
+      "sha256": "f88e1a51f5d50a001f1ddc7051a6612c2d13b09c2a507530c17cfc816aec0496"
+    },
+    "results/tables/placement_summary.csv": {
+      "bytes": 23431,
+      "sha256": "e1458330e42543be3c36e93e62e55efb22838af61b565ef3cb0f903006e9c93e"
+    },
+    "results/tables/stage_diagnostics.csv": {
+      "bytes": 25779,
+      "sha256": "e732537f2c4158678b58d7b597c50a6dd11836c7cb6d5bc1740f0c971e07c689"
+    },
+    "results/verification/lean.log": {
+      "bytes": 1723,
+      "sha256": "dbf145d8883b9b1a4d0de55d80df6611de2c9c24ce23b5f6ed64a8517caa462a"
+    },
+    "results/verification/legality.json": {
+      "bytes": 27504,
+      "sha256": "cb4382a829d930384c02fa85310c8b2fe296145a8af84401010fbacc9b601007"
+    },
+    "results/verification/z3.log": {
+      "bytes": 1666,
+      "sha256": "dccfcf85894299ef3304775acd859b34bcd6943d423dbf8d3039fcfc793a57df"
+    },
+    "results/verification/z3_results.json": {
+      "bytes": 1230,
+      "sha256": "7b9a93b5752639689c858252fb4b6a6e7f04c6f3b7ef0b1111acb4a49c62ae87"
+    },
+    "src/__init__.py": {
+      "bytes": 94,
+      "sha256": "2623fa7607c41e26eb0ccb37ca380b1205f77357eaf1d203086f92a286cefa75"
+    },
+    "src/bookshelf.py": {
+      "bytes": 8221,
+      "sha256": "2f21c40552f3c18ce3d831d5572cf01f5934e7eabb58336e178db5609be77932"
+    },
+    "src/electrostatic.py": {
+      "bytes": 12564,
+      "sha256": "bc0e8c4c808c7b7cc5dfd3b4d1a8a9bf4427e2adb52af165266dade90b55e42f"
+    },
+    "src/global_router.py": {
+      "bytes": 4542,
+      "sha256": "929e341c6e030c5c924bcad6859cc2502d4d6ad84fc164d63451e04a63229bf4"
+    },
+    "src/gpu_edges.py": {
+      "bytes": 14998,
+      "sha256": "8ee757d4032ad28d3dcecb1610c1c6297f13198f9496724e5833a13a2aab050d"
+    },
+    "src/legalizer.py": {
+      "bytes": 26189,
+      "sha256": "5cf40117740949a1e4613d342476aa6d346ff03368dcd923f8292a0bfb758d52"
+    },
+    "src/make_dac_figures.py": {
+      "bytes": 25575,
+      "sha256": "32b42b1c5b2f94d0b0f37fd2b789cb48886da23609d1a19bd043cb63e9e6c29f"
+    },
+    "src/metrics.py": {
+      "bytes": 11123,
+      "sha256": "5a1b4ad9325f9cef9ee01037cc49b6103d7a6fb538faf34752cb0c9530da1dfe"
+    },
+    "src/placer.py": {
+      "bytes": 34593,
+      "sha256": "1265615407c2287616fcb728ac72b44366ee1fec03c2ecd3e8edd1917b4f4d1d"
+    },
+    "src/run_3d_chiplet_bench.py": {
+      "bytes": 26260,
+      "sha256": "86f87e1749a85c91b1f4d5058b829491e688a6ac02f2fa5a323b2de93fc1dca4"
+    },
+    "src/run_ibm_benchmarks.py": {
+      "bytes": 21306,
+      "sha256": "b4138b38a6368bb277bb77fda45605df615f8ff0c772a7fb9b38981226ce4184"
+    },
+    "src/stats.py": {
+      "bytes": 9465,
+      "sha256": "2de64bd19bedbb50f60cebd1197230edbf16e4852b8408f7c1eb2c3a2ee8391c"
+    },
+    "src/verify_engine.py": {
+      "bytes": 6070,
+      "sha256": "b7c931075341bee02add4e38b12bc871c502629980ca6de7a644a8bfa44699c9"
+    },
+    "src/wirelength.py": {
+      "bytes": 8712,
+      "sha256": "409cad4d9b44370cb9b169f1b9a66dedab3f679896aa8a6c6a96eca6f878d967"
+    },
+    "src/z3_dac_audit.py": {
+      "bytes": 5132,
+      "sha256": "9f6af1270e8e2f1fea6dac95bb3adc7229b1e2c113d9317ad5c7a2384a0dfe07"
+    }
+  }
+}

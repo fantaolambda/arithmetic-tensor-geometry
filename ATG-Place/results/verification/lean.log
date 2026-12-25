@@ -1,0 +1,16 @@
+﻿ℹ [13/15] Replayed ATGPlace
+info: ATGPlace.lean:14:0: 'ATGPlace.edge_2d_l1_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:15:0: 'ATGPlace.atg_hpwl_2d_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:16:0: 'ATGPlace.edge_3d_l1_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:17:0: 'ATGPlace.edge_3d_lower_tight_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:18:0: 'ATGPlace.atg_hpwl_3d_projection_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:19:0: 'ATGPlace.abs_add_plus_abs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:20:0: 'ATGPlace.octCrofton_eq_octPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:21:0: 'ATGPlace.edge_octilinear_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:22:0: 'ATGPlace.atg_octilinear_4_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:23:0: 'ATGPlace.smooth_crofton_approximation_bound' depends on axioms: [propext]
+info: ATGPlace.lean:24:0: 'ATGPlace.four_cOct_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:25:0: 'ATGPlace.octilinear_quantized_hardware_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ATGPlace.lean:27:0: 'ATGPlace.smooth_two_sided' depends on axioms: [propext]
+info: ATGPlace.lean:28:0: 'ATGPlace.projection_average_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (15 jobs).
